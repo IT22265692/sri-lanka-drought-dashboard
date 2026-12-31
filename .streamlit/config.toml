@@ -1,9 +1,19 @@
-# Dashboard theme: the same tokens as ui.py, so Streamlit's own widgets
-# (buttons, sliders, segmented controls) use the brown accent, not the default red.
+# Dashboard theme: the same tokens as theme.py (PRIMARY, BG, CARD, BORDER, INK), so Streamlit's own widgets
+# (buttons, sliders, segmented controls, tabs, links) use the site's green, not the default red.
+# Three font sizes: 22px (page titles, metric values), 15px (body, section headings), 13px (labels, captions).
 [theme]
 base = "light"
-primaryColor = "#8C4A1F"
-backgroundColor = "#F7F4EE"
-secondaryBackgroundColor = "#EFE9DF"
-textColor = "#2B2118"
+primaryColor = "#2F5D3A"
+backgroundColor = "#F7F7F4"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1F2933"
+linkColor = "#2F5D3A"
+borderColor = "#E3E3DD"
+showWidgetBorder = true
+baseRadius = "6px"
+buttonRadius = "6px"
+baseFontSize = 15
+headingFontSizes = ["22px", "15px", "15px", "15px", "15px", "15px"]
+metricValueFontSize = "22px"
+blueColor = "#2B6CB0"
 font = "sans serif"

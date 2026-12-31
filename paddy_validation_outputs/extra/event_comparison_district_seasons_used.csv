@@ -1,0 +1,403 @@
+comparison,season_rule,flood_seasons,outcome,district,season,year,sheet1_label,flood_flag,detrended_outcome
+documented drought,broad,included,log_production,Ampara,Maha,2004,2004,False,-0.12401994223559676
+documented drought,broad,included,log_production,Ampara,Maha,2012,2013,True,0.07262291275458743
+documented drought,broad,included,log_production,Ampara,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,0.22592679649101122
+documented drought,broad,included,log_production,Ampara,Maha,2016,2016 | 2017,False,0.02941741449496149
+documented drought,broad,included,log_production,Ampara,Maha,2018,2019,False,0.18456251791671008
+documented drought,broad,included,log_production,Ampara,Maha,2019,2019,False,0.12846425606883827
+documented drought,broad,included,log_production,Ampara,Maha,2023,2023,False,-0.1705628076959087
+documented drought,broad,included,log_production,Anuradhapura,Maha,2004,2004,False,-0.009194244638898397
+documented drought,broad,included,log_production,Anuradhapura,Maha,2011,2012,False,0.2799492930641243
+documented drought,broad,included,log_production,Anuradhapura,Maha,2012,2012 | 2013,True,0.21527745846118762
+documented drought,broad,included,log_production,Anuradhapura,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,-0.8233733466826951
+documented drought,broad,included,log_production,Anuradhapura,Maha,2016,2016,False,-1.4299214170754855
+documented drought,broad,included,log_production,Anuradhapura,Maha,2018,2019,False,0.3917033028991508
+documented drought,broad,included,log_production,Anuradhapura,Maha,2019,2019,False,0.4751805324729155
+documented drought,broad,included,log_production,Anuradhapura,Maha,2023,2023,False,0.24645673229110798
+documented drought,broad,included,log_production,Kurunegala,Maha,2004,2004,False,-0.18336425105002085
+documented drought,broad,included,log_production,Kurunegala,Maha,2016,2016 | 2017,False,-1.1608893046734696
+documented drought,broad,included,log_production,Kurunegala,Maha,2018,2019,False,0.33326378108340293
+documented drought,broad,included,log_production,Kurunegala,Maha,2019,2019,False,0.35709802036667426
+documented drought,broad,included,log_production,Polonnaruwa,Maha,2004,2004,False,-0.04897871143571919
+documented drought,broad,included,log_production,Polonnaruwa,Maha,2011,2012,False,0.12171727611515593
+documented drought,broad,included,log_production,Polonnaruwa,Maha,2012,2012 | 2013,True,0.0671518667983122
+documented drought,broad,included,log_production,Polonnaruwa,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,0.0010855413750370246
+documented drought,broad,included,log_production,Polonnaruwa,Maha,2016,2016,False,-0.2213489480182531
+documented drought,broad,included,log_production,Polonnaruwa,Maha,2018,2019,False,0.07143463654866267
+documented drought,broad,included,log_production,Polonnaruwa,Maha,2019,2019,False,0.14721579626322523
+documented drought,broad,included,log_production,Polonnaruwa,Maha,2023,2023,False,0.020932399155167758
+documented drought,broad,included,log_production,Ratnapura,Maha,2004,2004,False,-0.04514030924335799
+documented drought,broad,included,log_production,Ratnapura,Maha,2011,2012,False,0.010086473243392291
+documented drought,broad,included,log_production,Ratnapura,Maha,2012,2012,True,0.07868644894654331
+documented drought,broad,included,log_production,Ratnapura,Maha,2016,2017,False,-0.48482373416319824
+documented drought,broad,included,log_production,Ratnapura,Maha,2018,2019,False,0.08690841941387362
+documented drought,broad,included,log_production,Ratnapura,Maha,2019,2019,False,0.11661499203724013
+documented drought,broad,excluded,log_production,Ampara,Maha,2004,2004,False,-0.12401994223559676
+documented drought,broad,excluded,log_production,Ampara,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,0.22592679649101122
+documented drought,broad,excluded,log_production,Ampara,Maha,2016,2016 | 2017,False,0.02941741449496149
+documented drought,broad,excluded,log_production,Ampara,Maha,2018,2019,False,0.18456251791671008
+documented drought,broad,excluded,log_production,Ampara,Maha,2019,2019,False,0.12846425606883827
+documented drought,broad,excluded,log_production,Ampara,Maha,2023,2023,False,-0.1705628076959087
+documented drought,broad,excluded,log_production,Anuradhapura,Maha,2004,2004,False,-0.009194244638898397
+documented drought,broad,excluded,log_production,Anuradhapura,Maha,2011,2012,False,0.2799492930641243
+documented drought,broad,excluded,log_production,Anuradhapura,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,-0.8233733466826951
+documented drought,broad,excluded,log_production,Anuradhapura,Maha,2016,2016,False,-1.4299214170754855
+documented drought,broad,excluded,log_production,Anuradhapura,Maha,2018,2019,False,0.3917033028991508
+documented drought,broad,excluded,log_production,Anuradhapura,Maha,2019,2019,False,0.4751805324729155
+documented drought,broad,excluded,log_production,Anuradhapura,Maha,2023,2023,False,0.24645673229110798
+documented drought,broad,excluded,log_production,Kurunegala,Maha,2004,2004,False,-0.18336425105002085
+documented drought,broad,excluded,log_production,Kurunegala,Maha,2016,2016 | 2017,False,-1.1608893046734696
+documented drought,broad,excluded,log_production,Kurunegala,Maha,2018,2019,False,0.33326378108340293
+documented drought,broad,excluded,log_production,Kurunegala,Maha,2019,2019,False,0.35709802036667426
+documented drought,broad,excluded,log_production,Polonnaruwa,Maha,2004,2004,False,-0.04897871143571919
+documented drought,broad,excluded,log_production,Polonnaruwa,Maha,2011,2012,False,0.12171727611515593
+documented drought,broad,excluded,log_production,Polonnaruwa,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,0.0010855413750370246
+documented drought,broad,excluded,log_production,Polonnaruwa,Maha,2016,2016,False,-0.2213489480182531
+documented drought,broad,excluded,log_production,Polonnaruwa,Maha,2018,2019,False,0.07143463654866267
+documented drought,broad,excluded,log_production,Polonnaruwa,Maha,2019,2019,False,0.14721579626322523
+documented drought,broad,excluded,log_production,Polonnaruwa,Maha,2023,2023,False,0.020932399155167758
+documented drought,broad,excluded,log_production,Ratnapura,Maha,2004,2004,False,-0.04514030924335799
+documented drought,broad,excluded,log_production,Ratnapura,Maha,2011,2012,False,0.010086473243392291
+documented drought,broad,excluded,log_production,Ratnapura,Maha,2016,2017,False,-0.48482373416319824
+documented drought,broad,excluded,log_production,Ratnapura,Maha,2018,2019,False,0.08690841941387362
+documented drought,broad,excluded,log_production,Ratnapura,Maha,2019,2019,False,0.11661499203724013
+documented drought,narrow,included,log_production,Ampara,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,0.22592679649101122
+documented drought,narrow,included,log_production,Ampara,Maha,2016,2016 | 2017,False,0.02941741449496149
+documented drought,narrow,included,log_production,Anuradhapura,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,-0.8233733466826951
+documented drought,narrow,included,log_production,Anuradhapura,Maha,2016,2016,False,-1.4299214170754855
+documented drought,narrow,included,log_production,Kurunegala,Maha,2016,2016 | 2017,False,-1.1608893046734696
+documented drought,narrow,included,log_production,Polonnaruwa,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,0.0010855413750370246
+documented drought,narrow,included,log_production,Polonnaruwa,Maha,2016,2016,False,-0.2213489480182531
+documented drought,narrow,included,log_production,Ratnapura,Maha,2016,2017,False,-0.48482373416319824
+documented drought,narrow,excluded,log_production,Ampara,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,0.22592679649101122
+documented drought,narrow,excluded,log_production,Ampara,Maha,2016,2016 | 2017,False,0.02941741449496149
+documented drought,narrow,excluded,log_production,Anuradhapura,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,-0.8233733466826951
+documented drought,narrow,excluded,log_production,Anuradhapura,Maha,2016,2016,False,-1.4299214170754855
+documented drought,narrow,excluded,log_production,Kurunegala,Maha,2016,2016 | 2017,False,-1.1608893046734696
+documented drought,narrow,excluded,log_production,Polonnaruwa,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,0.0010855413750370246
+documented drought,narrow,excluded,log_production,Polonnaruwa,Maha,2016,2016,False,-0.2213489480182531
+documented drought,narrow,excluded,log_production,Ratnapura,Maha,2016,2017,False,-0.48482373416319824
+documented drought,broad,included,log_production,Ampara,Yala,2013,2013,False,0.13486875069453674
+documented drought,broad,included,log_production,Ampara,Yala,2019,2019,False,0.0691961229280853
+documented drought,broad,included,log_production,Ampara,Yala,2023,2023,False,-0.020551146590777947
+documented drought,broad,included,log_production,Anuradhapura,Yala,2012,2012,False,-0.3343140570951295
+documented drought,broad,included,log_production,Anuradhapura,Yala,2013,2013,False,0.4280774385661612
+documented drought,broad,included,log_production,Anuradhapura,Yala,2019,2019,False,-0.04554018452537001
+documented drought,broad,included,log_production,Anuradhapura,Yala,2023,2023,False,0.3017715461803032
+documented drought,broad,included,log_production,Kurunegala,Yala,2019,2019,False,-0.3235768723115733
+documented drought,broad,included,log_production,Polonnaruwa,Yala,2012,2012,False,-0.28907510655474944
+documented drought,broad,included,log_production,Polonnaruwa,Yala,2013,2013,False,0.12665032709096913
+documented drought,broad,included,log_production,Polonnaruwa,Yala,2019,2019,False,0.14623002667302387
+documented drought,broad,included,log_production,Polonnaruwa,Yala,2023,2023,False,0.026136925598846616
+documented drought,broad,included,log_production,Ratnapura,Yala,2012,2012,False,-0.05279464541368917
+documented drought,broad,included,log_production,Ratnapura,Yala,2019,2019,False,-0.03861057977786864
+documented drought,broad,excluded,log_production,Ampara,Yala,2013,2013,False,0.13486875069453674
+documented drought,broad,excluded,log_production,Ampara,Yala,2019,2019,False,0.0691961229280853
+documented drought,broad,excluded,log_production,Ampara,Yala,2023,2023,False,-0.020551146590777947
+documented drought,broad,excluded,log_production,Anuradhapura,Yala,2012,2012,False,-0.3343140570951295
+documented drought,broad,excluded,log_production,Anuradhapura,Yala,2013,2013,False,0.4280774385661612
+documented drought,broad,excluded,log_production,Anuradhapura,Yala,2019,2019,False,-0.04554018452537001
+documented drought,broad,excluded,log_production,Anuradhapura,Yala,2023,2023,False,0.3017715461803032
+documented drought,broad,excluded,log_production,Kurunegala,Yala,2019,2019,False,-0.3235768723115733
+documented drought,broad,excluded,log_production,Polonnaruwa,Yala,2012,2012,False,-0.28907510655474944
+documented drought,broad,excluded,log_production,Polonnaruwa,Yala,2013,2013,False,0.12665032709096913
+documented drought,broad,excluded,log_production,Polonnaruwa,Yala,2019,2019,False,0.14623002667302387
+documented drought,broad,excluded,log_production,Polonnaruwa,Yala,2023,2023,False,0.026136925598846616
+documented drought,broad,excluded,log_production,Ratnapura,Yala,2012,2012,False,-0.05279464541368917
+documented drought,broad,excluded,log_production,Ratnapura,Yala,2019,2019,False,-0.03861057977786864
+documented drought,narrow,included,log_production,Ampara,Yala,2013,2013,False,0.13486875069453674
+documented drought,narrow,included,log_production,Ampara,Yala,2019,2019,False,0.0691961229280853
+documented drought,narrow,included,log_production,Ampara,Yala,2023,2023,False,-0.020551146590777947
+documented drought,narrow,included,log_production,Anuradhapura,Yala,2012,2012,False,-0.3343140570951295
+documented drought,narrow,included,log_production,Anuradhapura,Yala,2013,2013,False,0.4280774385661612
+documented drought,narrow,included,log_production,Anuradhapura,Yala,2019,2019,False,-0.04554018452537001
+documented drought,narrow,included,log_production,Anuradhapura,Yala,2023,2023,False,0.3017715461803032
+documented drought,narrow,included,log_production,Kurunegala,Yala,2019,2019,False,-0.3235768723115733
+documented drought,narrow,included,log_production,Polonnaruwa,Yala,2012,2012,False,-0.28907510655474944
+documented drought,narrow,included,log_production,Polonnaruwa,Yala,2013,2013,False,0.12665032709096913
+documented drought,narrow,included,log_production,Polonnaruwa,Yala,2019,2019,False,0.14623002667302387
+documented drought,narrow,included,log_production,Polonnaruwa,Yala,2023,2023,False,0.026136925598846616
+documented drought,narrow,included,log_production,Ratnapura,Yala,2012,2012,False,-0.05279464541368917
+documented drought,narrow,included,log_production,Ratnapura,Yala,2019,2019,False,-0.03861057977786864
+documented drought,narrow,excluded,log_production,Ampara,Yala,2013,2013,False,0.13486875069453674
+documented drought,narrow,excluded,log_production,Ampara,Yala,2019,2019,False,0.0691961229280853
+documented drought,narrow,excluded,log_production,Ampara,Yala,2023,2023,False,-0.020551146590777947
+documented drought,narrow,excluded,log_production,Anuradhapura,Yala,2012,2012,False,-0.3343140570951295
+documented drought,narrow,excluded,log_production,Anuradhapura,Yala,2013,2013,False,0.4280774385661612
+documented drought,narrow,excluded,log_production,Anuradhapura,Yala,2019,2019,False,-0.04554018452537001
+documented drought,narrow,excluded,log_production,Anuradhapura,Yala,2023,2023,False,0.3017715461803032
+documented drought,narrow,excluded,log_production,Kurunegala,Yala,2019,2019,False,-0.3235768723115733
+documented drought,narrow,excluded,log_production,Polonnaruwa,Yala,2012,2012,False,-0.28907510655474944
+documented drought,narrow,excluded,log_production,Polonnaruwa,Yala,2013,2013,False,0.12665032709096913
+documented drought,narrow,excluded,log_production,Polonnaruwa,Yala,2019,2019,False,0.14623002667302387
+documented drought,narrow,excluded,log_production,Polonnaruwa,Yala,2023,2023,False,0.026136925598846616
+documented drought,narrow,excluded,log_production,Ratnapura,Yala,2012,2012,False,-0.05279464541368917
+documented drought,narrow,excluded,log_production,Ratnapura,Yala,2019,2019,False,-0.03861057977786864
+documented drought,broad,included,avg_yield_kg_per_ha,Ampara,Maha,2004,2004,False,-547.5800865801284
+documented drought,broad,included,avg_yield_kg_per_ha,Ampara,Maha,2012,2013,True,-460.41125541127985
+documented drought,broad,included,avg_yield_kg_per_ha,Ampara,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,377.4848484848335
+documented drought,broad,included,avg_yield_kg_per_ha,Ampara,Maha,2016,2016 | 2017,False,388.173160173159
+documented drought,broad,included,avg_yield_kg_per_ha,Ampara,Maha,2018,2019,False,706.9653679653711
+documented drought,broad,included,avg_yield_kg_per_ha,Ampara,Maha,2019,2019,False,477.8614718614699
+documented drought,broad,included,avg_yield_kg_per_ha,Ampara,Maha,2023,2023,False,-205.55411255409126
+documented drought,broad,included,avg_yield_kg_per_ha,Anuradhapura,Maha,2004,2004,False,-135.5627705627885
+documented drought,broad,included,avg_yield_kg_per_ha,Anuradhapura,Maha,2011,2012,False,384.8645021644952
+documented drought,broad,included,avg_yield_kg_per_ha,Anuradhapura,Maha,2012,2012 | 2013,True,-117.64588744589491
+documented drought,broad,included,avg_yield_kg_per_ha,Anuradhapura,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,-674.1562770562814
+documented drought,broad,included,avg_yield_kg_per_ha,Anuradhapura,Maha,2016,2016,False,73.31255411255188
+documented drought,broad,included,avg_yield_kg_per_ha,Anuradhapura,Maha,2018,2019,False,904.2917748917753
+documented drought,broad,included,avg_yield_kg_per_ha,Anuradhapura,Maha,2019,2019,False,1076.7813852813888
+documented drought,broad,included,avg_yield_kg_per_ha,Anuradhapura,Maha,2023,2023,False,189.7398268398356
+documented drought,broad,included,avg_yield_kg_per_ha,Kurunegala,Maha,2004,2004,False,-398.5930735930815
+documented drought,broad,included,avg_yield_kg_per_ha,Kurunegala,Maha,2016,2016 | 2017,False,541.3757575757663
+documented drought,broad,included,avg_yield_kg_per_ha,Kurunegala,Maha,2018,2019,False,694.3705627705749
+documented drought,broad,included,avg_yield_kg_per_ha,Kurunegala,Maha,2019,2019,False,706.3679653679756
+documented drought,broad,included,avg_yield_kg_per_ha,Polonnaruwa,Maha,2004,2004,False,-89.7012987013295
+documented drought,broad,included,avg_yield_kg_per_ha,Polonnaruwa,Maha,2011,2012,False,157.98961038958805
+documented drought,broad,included,avg_yield_kg_per_ha,Polonnaruwa,Maha,2012,2012 | 2013,True,-17.054545454564504
+documented drought,broad,included,avg_yield_kg_per_ha,Polonnaruwa,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,-65.09870129871706
+documented drought,broad,included,avg_yield_kg_per_ha,Polonnaruwa,Maha,2016,2016,False,261.768831168818
+documented drought,broad,included,avg_yield_kg_per_ha,Polonnaruwa,Maha,2018,2019,False,300.6805194805129
+documented drought,broad,included,avg_yield_kg_per_ha,Polonnaruwa,Maha,2019,2019,False,651.6363636363603
+documented drought,broad,included,avg_yield_kg_per_ha,Polonnaruwa,Maha,2023,2023,False,32.45974025974283
+documented drought,broad,included,avg_yield_kg_per_ha,Ratnapura,Maha,2004,2004,False,-110.93073593065492
+documented drought,broad,included,avg_yield_kg_per_ha,Ratnapura,Maha,2011,2012,False,-217.51255411248712
+documented drought,broad,included,avg_yield_kg_per_ha,Ratnapura,Maha,2012,2012,True,117.83290043297166
+documented drought,broad,included,avg_yield_kg_per_ha,Ratnapura,Maha,2016,2017,False,-205.78528138522233
+documented drought,broad,included,avg_yield_kg_per_ha,Ratnapura,Maha,2018,2019,False,657.9056277056952
+documented drought,broad,included,avg_yield_kg_per_ha,Ratnapura,Maha,2019,2019,False,1003.2510822511395
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ampara,Maha,2004,2004,False,-547.5800865801284
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ampara,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,377.4848484848335
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ampara,Maha,2016,2016 | 2017,False,388.173160173159
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ampara,Maha,2018,2019,False,706.9653679653711
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ampara,Maha,2019,2019,False,477.8614718614699
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ampara,Maha,2023,2023,False,-205.55411255409126
+documented drought,broad,excluded,avg_yield_kg_per_ha,Anuradhapura,Maha,2004,2004,False,-135.5627705627885
+documented drought,broad,excluded,avg_yield_kg_per_ha,Anuradhapura,Maha,2011,2012,False,384.8645021644952
+documented drought,broad,excluded,avg_yield_kg_per_ha,Anuradhapura,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,-674.1562770562814
+documented drought,broad,excluded,avg_yield_kg_per_ha,Anuradhapura,Maha,2016,2016,False,73.31255411255188
+documented drought,broad,excluded,avg_yield_kg_per_ha,Anuradhapura,Maha,2018,2019,False,904.2917748917753
+documented drought,broad,excluded,avg_yield_kg_per_ha,Anuradhapura,Maha,2019,2019,False,1076.7813852813888
+documented drought,broad,excluded,avg_yield_kg_per_ha,Anuradhapura,Maha,2023,2023,False,189.7398268398356
+documented drought,broad,excluded,avg_yield_kg_per_ha,Kurunegala,Maha,2004,2004,False,-398.5930735930815
+documented drought,broad,excluded,avg_yield_kg_per_ha,Kurunegala,Maha,2016,2016 | 2017,False,541.3757575757663
+documented drought,broad,excluded,avg_yield_kg_per_ha,Kurunegala,Maha,2018,2019,False,694.3705627705749
+documented drought,broad,excluded,avg_yield_kg_per_ha,Kurunegala,Maha,2019,2019,False,706.3679653679756
+documented drought,broad,excluded,avg_yield_kg_per_ha,Polonnaruwa,Maha,2004,2004,False,-89.7012987013295
+documented drought,broad,excluded,avg_yield_kg_per_ha,Polonnaruwa,Maha,2011,2012,False,157.98961038958805
+documented drought,broad,excluded,avg_yield_kg_per_ha,Polonnaruwa,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,-65.09870129871706
+documented drought,broad,excluded,avg_yield_kg_per_ha,Polonnaruwa,Maha,2016,2016,False,261.768831168818
+documented drought,broad,excluded,avg_yield_kg_per_ha,Polonnaruwa,Maha,2018,2019,False,300.6805194805129
+documented drought,broad,excluded,avg_yield_kg_per_ha,Polonnaruwa,Maha,2019,2019,False,651.6363636363603
+documented drought,broad,excluded,avg_yield_kg_per_ha,Polonnaruwa,Maha,2023,2023,False,32.45974025974283
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ratnapura,Maha,2004,2004,False,-110.93073593065492
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ratnapura,Maha,2011,2012,False,-217.51255411248712
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ratnapura,Maha,2016,2017,False,-205.78528138522233
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ratnapura,Maha,2018,2019,False,657.9056277056952
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ratnapura,Maha,2019,2019,False,1003.2510822511395
+documented drought,narrow,included,avg_yield_kg_per_ha,Ampara,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,377.4848484848335
+documented drought,narrow,included,avg_yield_kg_per_ha,Ampara,Maha,2016,2016 | 2017,False,388.173160173159
+documented drought,narrow,included,avg_yield_kg_per_ha,Anuradhapura,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,-674.1562770562814
+documented drought,narrow,included,avg_yield_kg_per_ha,Anuradhapura,Maha,2016,2016,False,73.31255411255188
+documented drought,narrow,included,avg_yield_kg_per_ha,Kurunegala,Maha,2016,2016 | 2017,False,541.3757575757663
+documented drought,narrow,included,avg_yield_kg_per_ha,Polonnaruwa,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,-65.09870129871706
+documented drought,narrow,included,avg_yield_kg_per_ha,Polonnaruwa,Maha,2016,2016,False,261.768831168818
+documented drought,narrow,included,avg_yield_kg_per_ha,Ratnapura,Maha,2016,2017,False,-205.78528138522233
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Ampara,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,377.4848484848335
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Ampara,Maha,2016,2016 | 2017,False,388.173160173159
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Anuradhapura,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,-674.1562770562814
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Anuradhapura,Maha,2016,2016,False,73.31255411255188
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Kurunegala,Maha,2016,2016 | 2017,False,541.3757575757663
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Polonnaruwa,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,-65.09870129871706
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Polonnaruwa,Maha,2016,2016,False,261.768831168818
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Ratnapura,Maha,2016,2017,False,-205.78528138522233
+documented drought,broad,included,avg_yield_kg_per_ha,Ampara,Yala,2013,2013,False,0.02255639098257234
+documented drought,broad,included,avg_yield_kg_per_ha,Ampara,Yala,2019,2019,False,578.7323308270734
+documented drought,broad,included,avg_yield_kg_per_ha,Ampara,Yala,2023,2023,False,-437.1278195488667
+documented drought,broad,included,avg_yield_kg_per_ha,Anuradhapura,Yala,2012,2012,False,-458.6714285714261
+documented drought,broad,included,avg_yield_kg_per_ha,Anuradhapura,Yala,2013,2013,False,-222.74285714285543
+documented drought,broad,included,avg_yield_kg_per_ha,Anuradhapura,Yala,2019,2019,False,617.828571428573
+documented drought,broad,included,avg_yield_kg_per_ha,Anuradhapura,Yala,2023,2023,False,-195.45714285714166
+documented drought,broad,included,avg_yield_kg_per_ha,Kurunegala,Yala,2019,2019,False,315.81729323307445
+documented drought,broad,included,avg_yield_kg_per_ha,Polonnaruwa,Yala,2012,2012,False,-730.6819548872227
+documented drought,broad,included,avg_yield_kg_per_ha,Polonnaruwa,Yala,2013,2013,False,-225.16917293233564
+documented drought,broad,included,avg_yield_kg_per_ha,Polonnaruwa,Yala,2019,2019,False,437.90751879698655
+documented drought,broad,included,avg_yield_kg_per_ha,Polonnaruwa,Yala,2023,2023,False,-237.04135338346532
+documented drought,broad,included,avg_yield_kg_per_ha,Ratnapura,Yala,2012,2012,False,-183.4233082707069
+documented drought,broad,included,avg_yield_kg_per_ha,Ratnapura,Yala,2019,2019,False,820.1819548871717
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ampara,Yala,2013,2013,False,0.02255639098257234
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ampara,Yala,2019,2019,False,578.7323308270734
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ampara,Yala,2023,2023,False,-437.1278195488667
+documented drought,broad,excluded,avg_yield_kg_per_ha,Anuradhapura,Yala,2012,2012,False,-458.6714285714261
+documented drought,broad,excluded,avg_yield_kg_per_ha,Anuradhapura,Yala,2013,2013,False,-222.74285714285543
+documented drought,broad,excluded,avg_yield_kg_per_ha,Anuradhapura,Yala,2019,2019,False,617.828571428573
+documented drought,broad,excluded,avg_yield_kg_per_ha,Anuradhapura,Yala,2023,2023,False,-195.45714285714166
+documented drought,broad,excluded,avg_yield_kg_per_ha,Kurunegala,Yala,2019,2019,False,315.81729323307445
+documented drought,broad,excluded,avg_yield_kg_per_ha,Polonnaruwa,Yala,2012,2012,False,-730.6819548872227
+documented drought,broad,excluded,avg_yield_kg_per_ha,Polonnaruwa,Yala,2013,2013,False,-225.16917293233564
+documented drought,broad,excluded,avg_yield_kg_per_ha,Polonnaruwa,Yala,2019,2019,False,437.90751879698655
+documented drought,broad,excluded,avg_yield_kg_per_ha,Polonnaruwa,Yala,2023,2023,False,-237.04135338346532
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ratnapura,Yala,2012,2012,False,-183.4233082707069
+documented drought,broad,excluded,avg_yield_kg_per_ha,Ratnapura,Yala,2019,2019,False,820.1819548871717
+documented drought,narrow,included,avg_yield_kg_per_ha,Ampara,Yala,2013,2013,False,0.02255639098257234
+documented drought,narrow,included,avg_yield_kg_per_ha,Ampara,Yala,2019,2019,False,578.7323308270734
+documented drought,narrow,included,avg_yield_kg_per_ha,Ampara,Yala,2023,2023,False,-437.1278195488667
+documented drought,narrow,included,avg_yield_kg_per_ha,Anuradhapura,Yala,2012,2012,False,-458.6714285714261
+documented drought,narrow,included,avg_yield_kg_per_ha,Anuradhapura,Yala,2013,2013,False,-222.74285714285543
+documented drought,narrow,included,avg_yield_kg_per_ha,Anuradhapura,Yala,2019,2019,False,617.828571428573
+documented drought,narrow,included,avg_yield_kg_per_ha,Anuradhapura,Yala,2023,2023,False,-195.45714285714166
+documented drought,narrow,included,avg_yield_kg_per_ha,Kurunegala,Yala,2019,2019,False,315.81729323307445
+documented drought,narrow,included,avg_yield_kg_per_ha,Polonnaruwa,Yala,2012,2012,False,-730.6819548872227
+documented drought,narrow,included,avg_yield_kg_per_ha,Polonnaruwa,Yala,2013,2013,False,-225.16917293233564
+documented drought,narrow,included,avg_yield_kg_per_ha,Polonnaruwa,Yala,2019,2019,False,437.90751879698655
+documented drought,narrow,included,avg_yield_kg_per_ha,Polonnaruwa,Yala,2023,2023,False,-237.04135338346532
+documented drought,narrow,included,avg_yield_kg_per_ha,Ratnapura,Yala,2012,2012,False,-183.4233082707069
+documented drought,narrow,included,avg_yield_kg_per_ha,Ratnapura,Yala,2019,2019,False,820.1819548871717
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Ampara,Yala,2013,2013,False,0.02255639098257234
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Ampara,Yala,2019,2019,False,578.7323308270734
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Ampara,Yala,2023,2023,False,-437.1278195488667
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Anuradhapura,Yala,2012,2012,False,-458.6714285714261
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Anuradhapura,Yala,2013,2013,False,-222.74285714285543
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Anuradhapura,Yala,2019,2019,False,617.828571428573
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Anuradhapura,Yala,2023,2023,False,-195.45714285714166
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Kurunegala,Yala,2019,2019,False,315.81729323307445
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Polonnaruwa,Yala,2012,2012,False,-730.6819548872227
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Polonnaruwa,Yala,2013,2013,False,-225.16917293233564
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Polonnaruwa,Yala,2019,2019,False,437.90751879698655
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Polonnaruwa,Yala,2023,2023,False,-237.04135338346532
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Ratnapura,Yala,2012,2012,False,-183.4233082707069
+documented drought,narrow,excluded,avg_yield_kg_per_ha,Ratnapura,Yala,2019,2019,False,820.1819548871717
+documented drought,broad,included,harvest_ratio,Ampara,Maha,2004,2004,False,0.020798588987217426
+documented drought,broad,included,harvest_ratio,Ampara,Maha,2012,2013,True,0.02343160931045729
+documented drought,broad,included,harvest_ratio,Ampara,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,0.01810980395081685
+documented drought,broad,included,harvest_ratio,Ampara,Maha,2016,2016 | 2017,False,-0.1110323576041029
+documented drought,broad,included,harvest_ratio,Ampara,Maha,2018,2019,False,0.014250874471283925
+documented drought,broad,included,harvest_ratio,Ampara,Maha,2019,2019,False,0.027570764797487546
+documented drought,broad,included,harvest_ratio,Ampara,Maha,2023,2023,False,-0.062071172004159236
+documented drought,broad,included,harvest_ratio,Anuradhapura,Maha,2004,2004,False,0.0445054293419157
+documented drought,broad,included,harvest_ratio,Anuradhapura,Maha,2011,2012,False,0.05013707210488538
+documented drought,broad,included,harvest_ratio,Anuradhapura,Maha,2012,2012 | 2013,True,0.0028335048154863873
+documented drought,broad,included,harvest_ratio,Anuradhapura,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,-0.19226251764891256
+documented drought,broad,included,harvest_ratio,Anuradhapura,Maha,2016,2016,False,-0.41866123959767276
+documented drought,broad,included,harvest_ratio,Anuradhapura,Maha,2018,2019,False,0.05705058379901917
+documented drought,broad,included,harvest_ratio,Anuradhapura,Maha,2019,2019,False,0.05841578833325001
+documented drought,broad,included,harvest_ratio,Anuradhapura,Maha,2023,2023,False,0.06577753739681247
+documented drought,broad,included,harvest_ratio,Kurunegala,Maha,2004,2004,False,0.023254194308938603
+documented drought,broad,included,harvest_ratio,Kurunegala,Maha,2016,2016 | 2017,False,-0.5521450427780245
+documented drought,broad,included,harvest_ratio,Kurunegala,Maha,2018,2019,False,0.05160623719127
+documented drought,broad,included,harvest_ratio,Kurunegala,Maha,2019,2019,False,0.05081071281933569
+documented drought,broad,included,harvest_ratio,Polonnaruwa,Maha,2004,2004,False,1.1447332381564479e-05
+documented drought,broad,included,harvest_ratio,Polonnaruwa,Maha,2011,2012,False,0.013388805062356401
+documented drought,broad,included,harvest_ratio,Polonnaruwa,Maha,2012,2012 | 2013,True,-0.021740027603132095
+documented drought,broad,included,harvest_ratio,Polonnaruwa,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,-0.001167690403123145
+documented drought,broad,included,harvest_ratio,Polonnaruwa,Maha,2016,2016,False,-0.02631988374842631
+documented drought,broad,included,harvest_ratio,Polonnaruwa,Maha,2018,2019,False,-0.002326951663932375
+documented drought,broad,included,harvest_ratio,Polonnaruwa,Maha,2019,2019,False,0.002622859242977449
+documented drought,broad,included,harvest_ratio,Polonnaruwa,Maha,2023,2023,False,0.0044911436511339
+documented drought,broad,included,harvest_ratio,Ratnapura,Maha,2004,2004,False,-0.008689462158674943
+documented drought,broad,included,harvest_ratio,Ratnapura,Maha,2011,2012,False,0.003951786522397471
+documented drought,broad,included,harvest_ratio,Ratnapura,Maha,2012,2012,True,0.003931121774175761
+documented drought,broad,included,harvest_ratio,Ratnapura,Maha,2016,2017,False,-0.021913918967616963
+documented drought,broad,included,harvest_ratio,Ratnapura,Maha,2018,2019,False,0.0020985678158641496
+documented drought,broad,included,harvest_ratio,Ratnapura,Maha,2019,2019,False,0.0016311460950799717
+documented drought,broad,excluded,harvest_ratio,Ampara,Maha,2004,2004,False,0.020798588987217426
+documented drought,broad,excluded,harvest_ratio,Ampara,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,0.01810980395081685
+documented drought,broad,excluded,harvest_ratio,Ampara,Maha,2016,2016 | 2017,False,-0.1110323576041029
+documented drought,broad,excluded,harvest_ratio,Ampara,Maha,2018,2019,False,0.014250874471283925
+documented drought,broad,excluded,harvest_ratio,Ampara,Maha,2019,2019,False,0.027570764797487546
+documented drought,broad,excluded,harvest_ratio,Ampara,Maha,2023,2023,False,-0.062071172004159236
+documented drought,broad,excluded,harvest_ratio,Anuradhapura,Maha,2004,2004,False,0.0445054293419157
+documented drought,broad,excluded,harvest_ratio,Anuradhapura,Maha,2011,2012,False,0.05013707210488538
+documented drought,broad,excluded,harvest_ratio,Anuradhapura,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,-0.19226251764891256
+documented drought,broad,excluded,harvest_ratio,Anuradhapura,Maha,2016,2016,False,-0.41866123959767276
+documented drought,broad,excluded,harvest_ratio,Anuradhapura,Maha,2018,2019,False,0.05705058379901917
+documented drought,broad,excluded,harvest_ratio,Anuradhapura,Maha,2019,2019,False,0.05841578833325001
+documented drought,broad,excluded,harvest_ratio,Anuradhapura,Maha,2023,2023,False,0.06577753739681247
+documented drought,broad,excluded,harvest_ratio,Kurunegala,Maha,2004,2004,False,0.023254194308938603
+documented drought,broad,excluded,harvest_ratio,Kurunegala,Maha,2016,2016 | 2017,False,-0.5521450427780245
+documented drought,broad,excluded,harvest_ratio,Kurunegala,Maha,2018,2019,False,0.05160623719127
+documented drought,broad,excluded,harvest_ratio,Kurunegala,Maha,2019,2019,False,0.05081071281933569
+documented drought,broad,excluded,harvest_ratio,Polonnaruwa,Maha,2004,2004,False,1.1447332381564479e-05
+documented drought,broad,excluded,harvest_ratio,Polonnaruwa,Maha,2011,2012,False,0.013388805062356401
+documented drought,broad,excluded,harvest_ratio,Polonnaruwa,Maha,2013,2013 | 2013–2014 (Sep 2013 -March 2014),False,-0.001167690403123145
+documented drought,broad,excluded,harvest_ratio,Polonnaruwa,Maha,2016,2016,False,-0.02631988374842631
+documented drought,broad,excluded,harvest_ratio,Polonnaruwa,Maha,2018,2019,False,-0.002326951663932375
+documented drought,broad,excluded,harvest_ratio,Polonnaruwa,Maha,2019,2019,False,0.002622859242977449
+documented drought,broad,excluded,harvest_ratio,Polonnaruwa,Maha,2023,2023,False,0.0044911436511339
+documented drought,broad,excluded,harvest_ratio,Ratnapura,Maha,2004,2004,False,-0.008689462158674943
+documented drought,broad,excluded,harvest_ratio,Ratnapura,Maha,2011,2012,False,0.003951786522397471
+documented drought,broad,excluded,harvest_ratio,Ratnapura,Maha,2016,2017,False,-0.021913918967616963
+documented drought,broad,excluded,harvest_ratio,Ratnapura,Maha,2018,2019,False,0.0020985678158641496
+documented drought,broad,excluded,harvest_ratio,Ratnapura,Maha,2019,2019,False,0.0016311460950799717
+documented drought,narrow,included,harvest_ratio,Ampara,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,0.01810980395081685
+documented drought,narrow,included,harvest_ratio,Ampara,Maha,2016,2016 | 2017,False,-0.1110323576041029
+documented drought,narrow,included,harvest_ratio,Anuradhapura,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,-0.19226251764891256
+documented drought,narrow,included,harvest_ratio,Anuradhapura,Maha,2016,2016,False,-0.41866123959767276
+documented drought,narrow,included,harvest_ratio,Kurunegala,Maha,2016,2016 | 2017,False,-0.5521450427780245
+documented drought,narrow,included,harvest_ratio,Polonnaruwa,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,-0.001167690403123145
+documented drought,narrow,included,harvest_ratio,Polonnaruwa,Maha,2016,2016,False,-0.02631988374842631
+documented drought,narrow,included,harvest_ratio,Ratnapura,Maha,2016,2017,False,-0.021913918967616963
+documented drought,narrow,excluded,harvest_ratio,Ampara,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,0.01810980395081685
+documented drought,narrow,excluded,harvest_ratio,Ampara,Maha,2016,2016 | 2017,False,-0.1110323576041029
+documented drought,narrow,excluded,harvest_ratio,Anuradhapura,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,-0.19226251764891256
+documented drought,narrow,excluded,harvest_ratio,Anuradhapura,Maha,2016,2016,False,-0.41866123959767276
+documented drought,narrow,excluded,harvest_ratio,Kurunegala,Maha,2016,2016 | 2017,False,-0.5521450427780245
+documented drought,narrow,excluded,harvest_ratio,Polonnaruwa,Maha,2013,2013–2014 (Sep 2013 -March 2014),False,-0.001167690403123145
+documented drought,narrow,excluded,harvest_ratio,Polonnaruwa,Maha,2016,2016,False,-0.02631988374842631
+documented drought,narrow,excluded,harvest_ratio,Ratnapura,Maha,2016,2017,False,-0.021913918967616963
+documented drought,broad,included,harvest_ratio,Ampara,Yala,2013,2013,False,0.005534110802682957
+documented drought,broad,included,harvest_ratio,Ampara,Yala,2019,2019,False,-0.008988372384609478
+documented drought,broad,included,harvest_ratio,Ampara,Yala,2023,2023,False,0.008564707520735237
+documented drought,broad,included,harvest_ratio,Anuradhapura,Yala,2012,2012,False,-0.14410349860822347
+documented drought,broad,included,harvest_ratio,Anuradhapura,Yala,2013,2013,False,0.022847144995203683
+documented drought,broad,included,harvest_ratio,Anuradhapura,Yala,2019,2019,False,-0.018346017126587122
+documented drought,broad,included,harvest_ratio,Anuradhapura,Yala,2023,2023,False,0.009290285055261305
+documented drought,broad,included,harvest_ratio,Kurunegala,Yala,2019,2019,False,-0.12586770796387692
+documented drought,broad,included,harvest_ratio,Polonnaruwa,Yala,2012,2012,False,-0.13669317631715938
+documented drought,broad,included,harvest_ratio,Polonnaruwa,Yala,2013,2013,False,0.011475112500382467
+documented drought,broad,included,harvest_ratio,Polonnaruwa,Yala,2019,2019,False,0.006278063262356581
+documented drought,broad,included,harvest_ratio,Polonnaruwa,Yala,2023,2023,False,0.007436093465841842
+documented drought,broad,included,harvest_ratio,Ratnapura,Yala,2012,2012,False,-0.05087190910771855
+documented drought,broad,included,harvest_ratio,Ratnapura,Yala,2019,2019,False,-0.012356583676745747
+documented drought,broad,excluded,harvest_ratio,Ampara,Yala,2013,2013,False,0.005534110802682957
+documented drought,broad,excluded,harvest_ratio,Ampara,Yala,2019,2019,False,-0.008988372384609478
+documented drought,broad,excluded,harvest_ratio,Ampara,Yala,2023,2023,False,0.008564707520735237
+documented drought,broad,excluded,harvest_ratio,Anuradhapura,Yala,2012,2012,False,-0.14410349860822347
+documented drought,broad,excluded,harvest_ratio,Anuradhapura,Yala,2013,2013,False,0.022847144995203683
+documented drought,broad,excluded,harvest_ratio,Anuradhapura,Yala,2019,2019,False,-0.018346017126587122
+documented drought,broad,excluded,harvest_ratio,Anuradhapura,Yala,2023,2023,False,0.009290285055261305
+documented drought,broad,excluded,harvest_ratio,Kurunegala,Yala,2019,2019,False,-0.12586770796387692
+documented drought,broad,excluded,harvest_ratio,Polonnaruwa,Yala,2012,2012,False,-0.13669317631715938
+documented drought,broad,excluded,harvest_ratio,Polonnaruwa,Yala,2013,2013,False,0.011475112500382467
+documented drought,broad,excluded,harvest_ratio,Polonnaruwa,Yala,2019,2019,False,0.006278063262356581
+documented drought,broad,excluded,harvest_ratio,Polonnaruwa,Yala,2023,2023,False,0.007436093465841842
+documented drought,broad,excluded,harvest_ratio,Ratnapura,Yala,2012,2012,False,-0.05087190910771855
+documented drought,broad,excluded,harvest_ratio,Ratnapura,Yala,2019,2019,False,-0.012356583676745747
+documented drought,narrow,included,harvest_ratio,Ampara,Yala,2013,2013,False,0.005534110802682957
+documented drought,narrow,included,harvest_ratio,Ampara,Yala,2019,2019,False,-0.008988372384609478
+documented drought,narrow,included,harvest_ratio,Ampara,Yala,2023,2023,False,0.008564707520735237
+documented drought,narrow,included,harvest_ratio,Anuradhapura,Yala,2012,2012,False,-0.14410349860822347
+documented drought,narrow,included,harvest_ratio,Anuradhapura,Yala,2013,2013,False,0.022847144995203683
+documented drought,narrow,included,harvest_ratio,Anuradhapura,Yala,2019,2019,False,-0.018346017126587122
+documented drought,narrow,included,harvest_ratio,Anuradhapura,Yala,2023,2023,False,0.009290285055261305
+documented drought,narrow,included,harvest_ratio,Kurunegala,Yala,2019,2019,False,-0.12586770796387692
+documented drought,narrow,included,harvest_ratio,Polonnaruwa,Yala,2012,2012,False,-0.13669317631715938
+documented drought,narrow,included,harvest_ratio,Polonnaruwa,Yala,2013,2013,False,0.011475112500382467
+documented drought,narrow,included,harvest_ratio,Polonnaruwa,Yala,2019,2019,False,0.006278063262356581
+documented drought,narrow,included,harvest_ratio,Polonnaruwa,Yala,2023,2023,False,0.007436093465841842
+documented drought,narrow,included,harvest_ratio,Ratnapura,Yala,2012,2012,False,-0.05087190910771855
+documented drought,narrow,included,harvest_ratio,Ratnapura,Yala,2019,2019,False,-0.012356583676745747
+documented drought,narrow,excluded,harvest_ratio,Ampara,Yala,2013,2013,False,0.005534110802682957
+documented drought,narrow,excluded,harvest_ratio,Ampara,Yala,2019,2019,False,-0.008988372384609478
+documented drought,narrow,excluded,harvest_ratio,Ampara,Yala,2023,2023,False,0.008564707520735237
+documented drought,narrow,excluded,harvest_ratio,Anuradhapura,Yala,2012,2012,False,-0.14410349860822347
+documented drought,narrow,excluded,harvest_ratio,Anuradhapura,Yala,2013,2013,False,0.022847144995203683
+documented drought,narrow,excluded,harvest_ratio,Anuradhapura,Yala,2019,2019,False,-0.018346017126587122
+documented drought,narrow,excluded,harvest_ratio,Anuradhapura,Yala,2023,2023,False,0.009290285055261305
+documented drought,narrow,excluded,harvest_ratio,Kurunegala,Yala,2019,2019,False,-0.12586770796387692
+documented drought,narrow,excluded,harvest_ratio,Polonnaruwa,Yala,2012,2012,False,-0.13669317631715938
+documented drought,narrow,excluded,harvest_ratio,Polonnaruwa,Yala,2013,2013,False,0.011475112500382467
+documented drought,narrow,excluded,harvest_ratio,Polonnaruwa,Yala,2019,2019,False,0.006278063262356581
+documented drought,narrow,excluded,harvest_ratio,Polonnaruwa,Yala,2023,2023,False,0.007436093465841842
+documented drought,narrow,excluded,harvest_ratio,Ratnapura,Yala,2012,2012,False,-0.05087190910771855
+documented drought,narrow,excluded,harvest_ratio,Ratnapura,Yala,2019,2019,False,-0.012356583676745747

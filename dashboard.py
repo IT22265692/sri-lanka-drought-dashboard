@@ -33,6 +33,8 @@ import streamlit as st
 from scipy import stats
 
 import common
+from spi_mixed import compute_spi_mixed
+from spi_mixed_model import build_district_model_mixed
 from spi_copula_analysis import (
     _copula_log_density, build_district_model, compute_spi, estimate_spi_from_input,
     return_period_table, spi_category, spi_plain_english, tail_dependence_coefs,
@@ -42,16 +44,21 @@ st.set_page_config(page_title="Sri Lanka Drought Dashboard", page_icon=":materia
                    layout="wide")
 
 import events_panel                          # noqa: E402  (Streamlit modules after set_page_config)
+import forecast_v2_intervals_page            # noqa: E402
 import learn_page                            # noqa: E402
+import paddy_seasons_tab                     # noqa: E402
 import pages_extra as PX                     # noqa: E402
 import ui                                    # noqa: E402
+import ui_maps                               # noqa: E402
+import ui_theme                              # noqa: E402
 from msdi_tabs import render_msdi_layer      # noqa: E402
 from soil_tabs import render_soil_moisture_tab, render_validation_tab   # noqa: E402
 
 ui.inject_css()
+ui_theme.load()                              # redesign: cards, banner, badges, Plotly template (ui_theme.py)
 
-SPI_FIT_CACHE = common.CACHE_DIR / "copula_fits.pkl"
-SPI_COLOUR = "#0072B2"
+SPI_FIT_CACHE = common.CACHE_DIR / "copula_fits_mixed_spi.pkl"   # was copula_fits.pkl (original SPI), kept unchanged
+SPI_COLOUR = ui_theme.INDEX_COLOURS["SPI"]
 
 
 # ============================================================================= data and cache
@@ -71,7 +78,7 @@ def load_precip(district: str) -> pd.DataFrame:
 @st.cache_data
 def compute_spi_series(district: str, scale: int) -> pd.DataFrame:
     """SPI table (Year, Month, prcp, SPI<k>) for one district and scale."""
-    return compute_spi(load_precip(district), scale=scale)
+    return compute_spi_mixed(load_precip(district), scale=scale)
 
 
 def _load_fit_cache() -> dict:
@@ -103,7 +110,7 @@ def get_or_fit_model(district: str, scale: int) -> dict:
         return cache[key]
     with st.spinner(f"First analysis for {district} SPI-{scale}, fitting 3 copulas "
                     f"(about 15 seconds). Saved for later visits."):
-        model, _, events = build_district_model(load_precip(district), district, scale)
+        model, _, events = build_district_model_mixed(load_precip(district), district, scale)
     cache[key] = {"model": model, "events": events, "return_periods": return_period_table(model)}
     _save_fit_cache(cache)
     return cache[key]
@@ -134,10 +141,11 @@ def _rainfall_calculator(district: str, scale: int):
     if est is None:
         st.warning("Not enough surrounding data to compute SPI for that month at this time window.")
         return
-    label, _, colour = spi_category(est)
+    label = spi_category(est)[0]
+    colour = ui.CLASS_COLOURS.get(label, ui.CLASS_COLOURS["No data"])      # the site's class colour
     st.markdown(
-        f"<div style='background:{colour}22;border-left:5px solid {colour};padding:14px 18px;"
-        f"border-radius:8px;margin-top:8px'><span style='font-size:24px;font-weight:700;color:{ui.INK}'>"
+        f"<div style='background:{ui.CARD};border:1px solid {ui.BORDER};border-left:4px solid {colour};padding:12px 16px;"
+        f"border-radius:{ui.RADIUS}px;margin-top:8px'><span style='font-size:{ui.SIZE_L}px;font-weight:700;color:{ui.INK}'>"
         f"SPI-{scale} = {est:.2f}</span>&nbsp;&nbsp;<b>{label}</b><br>"
         f"<span style='color:{ui.INK}'>{spi_plain_english(est)}</span></div>", unsafe_allow_html=True)
     st.caption(f"Based on {in_rain:.0f} mm in {calendar.month_name[in_month]} {in_year}"
@@ -212,7 +220,7 @@ def _label_3d(x, y, z, text, xshift=0, yshift=0, angle=0, bold=False) -> dict:
     and they still follow the plot when it rotates.
     """
     return dict(x=x, y=y, z=z, text=f"<b>{text}</b>" if bold else text, showarrow=False, xshift=xshift, yshift=yshift,
-                textangle=angle, font=dict(size=14, color=ui.INK))
+                textangle=angle, font=dict(size=ui.SIZE_S, color=ui.INK))
 
 
 def _surface(x, y, z, x_title, y_title, z_title, x_top, y_top):
@@ -230,7 +238,7 @@ def _surface(x, y, z, x_title, y_title, z_title, x_top, y_top):
                                  zaxis=dict(range=[0, z_top], **bare), annotations=labels,
                                  domain=dict(x=[0.06, 0.94], y=[0.16, 1]),
                                  camera=dict(eye=dict(x=1.45, y=1.45, z=1.0))),
-                      title=dict(text="3D view (drag to rotate)", x=0.01, font=dict(size=14, color=ui.INK)),
+                      title=dict(text="3D view (drag to rotate)", x=0.01, font=dict(size=ui.SIZE_M, color=ui.INK)),
                       height=560, margin=dict(l=0, r=0, t=36, b=0), paper_bgcolor=ui.CARD,
                       font=dict(family=ui.FONT, color=ui.INK))
     return fig
@@ -426,7 +434,7 @@ def tab_compare_districts():
         return
     scale = sel["scale"]
     series = {d1: _spi_frame(d1, scale), d2: _spi_frame(d2, scale)}
-    ui.show_chart(ui.index_timeseries(series, {d1: SPI_COLOUR, d2: "#D55E00"}, 360,
+    ui.show_chart(ui.index_timeseries(series, {d1: SPI_COLOUR, d2: ui.CLASS_COLOURS["Severely dry"]}, 360,
                                       f"SPI-{scale}: {d1} and {d2}", sel["years"], documented=False),
                   "Where the two lines move together, both districts shared the same dry or wet spell.")
     rows = []
@@ -471,21 +479,43 @@ def page_msdi():
     render_msdi_layer(list_districts())
 
 
-def _sidebar():
-    """Title, the four global controls, the class legend and data notes."""
+def page_events():
+    """Drought events for the sidebar district and time window: SPI (with return periods) or SSI."""
+    sel = ui.selection()
+    district, scale = sel["district"], sel["scale"]
+    ui.page_header("Drought events",
+                   f"Every past drought in {district} at the {scale}-month window: when it happened, how long "
+                   "it lasted and how severe it was. District and time window come from the sidebar.")
+    which = st.segmented_control("Index", ["Rainfall (SPI)", "Soil moisture (SSI)"], default="Rainfall (SPI)",
+                                 key="ev_index", help="Rainfall droughts also get return periods (how often "
+                                                      "such a drought comes back).") or "Rainfall (SPI)"
+    if which.startswith("Rainfall"):
+        result = get_or_fit_model(district, scale)
+        events_panel.render(result["model"], result["events"], f"SPI-{scale}", f"evp_spi_{district}_{scale}")
+    else:
+        PX.ssi_events_tab(district, scale, f"evp_ssi_{district}_{scale}")
+    st.caption("The same results as the Drought events parts of the Rainfall and Soil moisture pages. "
+               "MSDI events are on the Rainfall + heat page.")
+
+
+def _sidebar(page_title: str = "Overview"):
+    """Title, the global controls (grouped), the basemap switch, the class legend and data notes.
+    The index control is drawn only on the Overview (page_title), the one page that reads it.
+    The data sources and the build date of the index tables are in the page footer (ui_theme.footer)."""
     with st.sidebar:
         st.markdown(
-            f"<div style='padding:2px 0 6px'><div style='font-size:21px;font-weight:800;color:{ui.INK}'>"
-            f"Sri Lanka Drought</div><div style='color:{ui.MUTED};font-size:13px'>Monitoring for paddy "
+            f"<div style='padding:2px 0 6px'><div style='font-size:{ui.SIZE_M}px;font-weight:700;color:{ui.INK}'>"
+            f"Sri Lanka Drought</div><div style='color:{ui.MUTED};font-size:{ui.SIZE_S}px'>Monitoring for paddy "
             f"cultivation, 25 districts, 1984-2025</div></div>", unsafe_allow_html=True)
-    ui.sidebar_controls(list_districts())
+    ui_theme.side_heading("What to show")
+    ui.sidebar_controls(list_districts(), show_index=page_title == "Overview")
+    ui_theme.side_heading("Maps")
+    ui_maps.basemap_control()
     with st.sidebar:
         st.divider()
         st.caption("Drought classes, SPI and SSI (MSDI has its own, on its page)")
         ui.class_legend()
         b = PX.bundle()
-        st.caption(f"Data: NASA POWER (PRECTOTCORR, TS, GWETROOT), GADM district boundaries. "
-                   f"Index tables built {b['built']}.")
         for n in b["notes"]:
             st.caption(f"Note: {n}")
 
@@ -499,11 +529,24 @@ def main():
         st.Page(page_msdi, title="Rainfall + heat (MSDI)", icon=":material/thermostat:", url_path="msdi"),
         st.Page(PX.page_compare, title="Compare indices", icon=":material/compare_arrows:",
                 url_path="compare"),
+        st.Page(paddy_seasons_tab.page_paddy_seasons, title="Paddy seasons", icon=":material/agriculture:",
+                url_path="paddy"),
+        # Forecast: the direct 1-to-12-month forecast with interval evaluation (forecast_v2_intervals_page.py).
+        # forecast_v2_page.py is no longer in the menu (its drawing helpers are reused by the interval page). The older
+        # Forecast and Forecast calculator pages (forecast_page.py, calculator_page.py) are archived in
+        # _removed/forecast_v1_and_sep26/ and are not in the menu.
+        st.Page(forecast_v2_intervals_page.page_forecast_v2, title="Forecast", icon=":material/trending_up:",
+                url_path="forecast"),
+        st.Page(page_events, title="Drought events", icon=":material/event_note:", url_path="events"),
         st.Page(learn_page.page_learn, title="Learn and how to use", icon=":material/school:",
                 url_path="learn"),
     ], position="sidebar")
-    _sidebar()
+    _sidebar(nav.title)
+    # The green banner (ui_theme.banner) is no longer drawn: the site name is at the top of the sidebar. Each page
+    # starts with its own title; ui.page_header then shows this page's "How to read this page" box under it.
+    st.session_state[ui.HOW_TO_KEY] = nav.title
     nav.run()
+    ui_theme.footer(PX.bundle()["built"])          # one line on every page: data sources and the build date
 
 
 if __name__ == "__main__":

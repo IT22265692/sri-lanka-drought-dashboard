@@ -44,3 +44,11 @@ MSDI Index_Published paper.pdf
 
 # Files set aside during the clean-up (recoverable, not for the repo)
 _removed/
+
+# Forecast model checkpoints and fitted models (large, rebuilt by the forecast scripts)
+forecast_v2_outputs/work_full/
+forecast_v2_outputs/paper_models/run2/work/
+forecast_v2_outputs/input_data_to_2026_10/final_fits_oct26/
+
+# Backup copies made before edits (kept locally only)
+*_backup_before_*.py

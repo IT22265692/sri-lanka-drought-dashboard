@@ -35,7 +35,7 @@ from spi_copula_analysis import _copula_cdf, T_and, T_or, return_period_table
 
 RECORD_YEARS = common.END_YEAR - common.START_YEAR + 1     # 42 years, 1984-2025
 SEVERITY_PERCENTILES = (25, 50, 75, 90, 95, 99)
-LIGHT_CELL = "#F3F0EA"                                     # cells beyond the record
+LIGHT_CELL = ui.BG                                     # cells beyond the record
 EXTRAPOLATION = "model extrapolation, not a prediction"
 
 
@@ -82,8 +82,8 @@ def ds_chart(model, ev: pd.DataFrame):
     fig = go.Figure(go.Contour(
         x=dg, y=sg, z=C, showscale=False, hoverinfo="skip",
         contours=dict(coloring="lines", showlabels=True, start=0.5, end=0.95, size=0.15,
-                      labelfont=dict(size=10, color=ui.MUTED)),
-        line=dict(width=1.3), colorscale=[[0, "#F4A259"], [1, "#7A2E0B"]]))
+                      labelfont=dict(size=ui.SIZE_S, color=ui.MUTED)),
+        line=dict(width=1.3), colorscale=[[0, ui.CLASS_COLOURS["Moderately dry"]], [1, ui.CLASS_COLOURS["Extremely dry"]]]))
     fig.add_trace(go.Scatter(x=ev["Duration"], y=ev["Severity"], mode="markers", name="events",
                              marker=dict(size=9, color=ui.INK, opacity=0.65, line=dict(color="white", width=1)),
                              customdata=ev["Period"],
@@ -112,8 +112,8 @@ def rp_curves(model):
     r = pd.DataFrame(rows, columns=["T", "AND", "OR", "d", "s"])
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=r["T"], y=r["T"], name="one variable alone", mode="lines",
-                             line=dict(color="#9A9A9A", dash="dot", width=1.5), hoverinfo="skip"))
-    for kind, colour in (("AND", "#7A2E0B"), ("OR", "#2171B5")):
+                             line=dict(color=ui.MUTED, dash="dot", width=1.5), hoverinfo="skip"))
+    for kind, colour in (("AND", ui.CLASS_COLOURS["Extremely dry"]), ("OR", ui.SECONDARY)):
         fig.add_trace(go.Scatter(
             x=r["T"], y=r[kind], name=f"T_{kind}", mode="lines", line=dict(color=colour, width=2),
             customdata=np.c_[r["d"].round(1), r["s"].round(1)],
@@ -155,13 +155,13 @@ def rp_matrix(model, ev: pd.DataFrame, kind: str = "AND"):
     fig = go.Figure(go.Heatmap(
         z=np.where(inside, np.log10(np.clip(z, 1, 1e4)), np.nan), x=x, y=y,
         text=[[t if ok else "" for t, ok in zip(row, flags)] for row, flags in zip(text, inside)],
-        texttemplate="%{text}", textfont=dict(size=12), colorscale=ui.SEQUENTIAL,
+        texttemplate="%{text}", textfont=dict(size=ui.SIZE_S), colorscale=ui.SEQUENTIAL,
         zmin=0, zmax=np.log10(RECORD_YEARS), showscale=False, xgap=2, ygap=2,
         hovertemplate="duration %{y}, severity %{x}: once every %{text} years<extra></extra>"))
     fig.add_trace(go.Heatmap(
         z=np.where(inside, np.nan, 1.0), x=x, y=y,
         text=[["" if ok else f"{t}*" for t, ok in zip(row, flags)] for row, flags in zip(text, inside)],
-        texttemplate="%{text}", textfont=dict(size=11, color=ui.MUTED),
+        texttemplate="%{text}", textfont=dict(size=ui.SIZE_S, color=ui.MUTED),
         colorscale=[[0, LIGHT_CELL], [1, LIGHT_CELL]], showscale=False, xgap=2, ygap=2,
         hovertemplate="duration %{y}, severity %{x}: %{text} years, model extrapolation, not a prediction<extra></extra>"))
     fig.update_layout(title=f"Return-period matrix, T_{kind} (years)", yaxis=dict(autorange="reversed"))

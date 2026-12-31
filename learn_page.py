@@ -31,9 +31,10 @@ import pages_extra as PX
 import thresholds as TH
 import ui
 from spi_copula_analysis import (
-    SPI_CATEGORIES, T_and, T_or, _copula_cdf, build_district_model, compute_spi,
-    tail_dependence_coefs,
+    SPI_CATEGORIES, T_and, T_or, _copula_cdf, tail_dependence_coefs,
 )
+from spi_mixed import compute_spi_mixed, mixed_fit       # the SPI the dashboard uses (zero-rain months: mixed form)
+from spi_mixed_model import build_district_model_mixed
 from ssi_analysis import compute_ssi
 
 COLOURS = {k: v["colour"] for k, v in D.INDEX_INFO.items()}
@@ -62,31 +63,32 @@ def _inputs(district: str) -> pd.DataFrame:
 def _spi_example(district: str, scale: int) -> dict:
     """The driest SPI-k month on record and every number behind its SPI value.
 
-    Repeats compute_spi's own steps for that one calendar month, so the
-    worked SPI equals the dashboard's SPI exactly.
+    Repeats compute_spi_mixed's own steps for that one calendar month (Gamma on the positive totals,
+    H = q + (1 - q) G with q the zero share), so the worked SPI equals the dashboard's SPI exactly.
     """
     rain = common.read_rainfall(district)
-    spi = compute_spi(rain, scale=scale)
+    spi = compute_spi_mixed(rain, scale=scale)
     col = f"SPI{scale}"
     row = spi.loc[spi[col].idxmin()]
     y, m = int(row["Year"]), int(row["Month"])
     rolled = spi["prcp"].rolling(scale, min_periods=scale).sum()
     same_month = rolled[(spi["Month"] == m) & rolled.notna()].to_numpy().copy()
     n_zero = int((same_month <= 0).sum())
-    same_month[same_month <= 0] = 0.001
-    shape, _, scale_g = stats.gamma.fit(same_month, floc=0)
+    q, shape, scale_g = mixed_fit(same_month)
+    pos = same_month[same_month > 0]
     x = float(rolled[(spi["Year"] == y) & (spi["Month"] == m)].iloc[0])
-    F = float(np.clip(stats.gamma.cdf(max(x, 0.001), a=shape, scale=scale_g), 1e-4, 1 - 1e-4))
-    A = np.log(same_month.mean()) - np.log(same_month).mean()
-    return {"year": y, "month": m, "x": x, "sample": same_month, "alpha": shape, "beta": scale_g,
+    G = float(stats.gamma.cdf(x, a=shape, scale=scale_g)) if x > 0 else 0.0
+    F = float(np.clip(q + (1 - q) * G, 1e-4, 1 - 1e-4))
+    A = np.log(pos.mean()) - np.log(pos).mean()
+    return {"year": y, "month": m, "x": x, "sample": pos, "alpha": shape, "beta": scale_g, "q": q, "G": G,
             "F": F, "spi": float(stats.norm.ppf(F)), "table_spi": float(row[col]), "n": len(same_month),
             "n_zero": n_zero, "A": A, "n_zero_all": int((rain["prcp"] <= 0).sum())}
 
 
 @st.cache_data(show_spinner=False)
 def _event_model(district: str, scale: int):
-    """SPI events and the duration-severity model (same fit as the SPI page)."""
-    model, spi_df, events = build_district_model(common.read_rainfall(district), district, scale)
+    """SPI events and the duration-severity model (same fit as the SPI page: the mixed SPI)."""
+    model, spi_df, events = build_district_model_mixed(common.read_rainfall(district), district, scale)
     return model, spi_df, events
 
 
@@ -121,7 +123,7 @@ def _data_plot(df: pd.DataFrame, years):
         fig.add_trace(go.Scatter(x=d["Date"], y=d[col], mode="lines", line=dict(color=colour, width=1.3),
                                  hovertemplate="%{x|%b %Y}: %{y:.2f}<extra></extra>"), row=r, col=1)
     for a in fig.layout.annotations:
-        a.update(x=0.01, xanchor="left", font=dict(size=12, color=ui.MUTED))
+        a.update(x=0.01, xanchor="left", font=dict(size=ui.SIZE_S, color=ui.MUTED))
     fig.update_layout(title="The three inputs, month by month")
     fig.update_xaxes(title_text="Year", row=3, col=1)
     return _mini(fig, 520, None, None)
@@ -131,7 +133,7 @@ def _spi_plot(ex: dict, scale: int):
     """Histogram of one calendar month's k-month totals, the fitted Gamma, and the example."""
     grid = np.linspace(0.001, ex["sample"].max() * 1.15, 300)
     fig = go.Figure()
-    fig.add_trace(go.Histogram(x=ex["sample"], histnorm="probability density", marker_color="#E9E2D6",
+    fig.add_trace(go.Histogram(x=ex["sample"], histnorm="probability density", marker_color=ui.NEUTRAL,
                                marker_line=dict(color="white", width=1), name="42 years",
                                hovertemplate="%{x:.0f} mm: density %{y:.4f}<extra></extra>"))
     fig.add_trace(go.Scatter(x=grid, y=stats.gamma.pdf(grid, ex["alpha"], scale=ex["beta"]), mode="lines",
@@ -151,11 +153,11 @@ def _event_plot(spi_df: pd.DataFrame, ev_row: pd.Series, scale: int):
     start = pd.Timestamp(int(ev_row["StartYear"]), int(ev_row["StartMonth"]), 1)
     end = pd.Timestamp(int(ev_row["EndYear"]), int(ev_row["EndMonth"]), 1)
     w = s[(s["Date"] >= start - pd.DateOffset(months=12)) & (s["Date"] <= end + pd.DateOffset(months=12))]
-    fig = go.Figure(go.Bar(x=w["Date"], y=w[col], marker_color=np.where(w[col] < 0, "#C4561D", "#2171B5"),
+    fig = go.Figure(go.Bar(x=w["Date"], y=w[col], marker_color=np.where(w[col] < 0, ui.CLASS_COLOURS["Severely dry"], ui.SECONDARY),
                            hovertemplate="%{x|%b %Y}: %{y:.2f}<extra></extra>"))
     fig.add_vrect(x0=start, x1=end + pd.offsets.MonthBegin(1), fillcolor=ui.DRY_SHADE, line_width=0, layer="below",
                   annotation_text="the event", annotation_position="top left")
-    fig.add_hline(y=0, line_color="#9A9A9A")
+    fig.add_hline(y=0, line_color=ui.MUTED)
     fig.update_layout(title="The worst event on record, with a year either side", bargap=0.05)
     return _mini(fig, 300, "Year", f"SPI-{scale}")
 
@@ -166,7 +168,7 @@ def _marginal_plot(model, events: pd.DataFrame):
     fig = make_subplots(rows=1, cols=2, subplot_titles=["Duration D ~ Exponential", "Severity S ~ Gamma"])
     for c, (vals, pdf) in enumerate([(events["Duration"], m.f_D), (events["Severity"], m.f_S)], 1):
         grid = np.linspace(0.01, vals.max() * 1.1, 200)
-        fig.add_trace(go.Histogram(x=vals, histnorm="probability density", marker_color="#E9E2D6",
+        fig.add_trace(go.Histogram(x=vals, histnorm="probability density", marker_color=ui.NEUTRAL,
                                    marker_line=dict(color="white", width=1)), row=1, col=c)
         fig.add_trace(go.Scatter(x=grid, y=pdf(grid), mode="lines", line=dict(color=ui.ACCENT, width=2),
                                  hoverinfo="skip"), row=1, col=c)
@@ -174,7 +176,7 @@ def _marginal_plot(model, events: pd.DataFrame):
     fig.update_xaxes(title_text="sum of |SPI|", row=1, col=2)
     fig.update_yaxes(title_text="density", row=1, col=1)
     for a in fig.layout.annotations:
-        a.update(font=dict(size=12, color=ui.MUTED))
+        a.update(font=dict(size=ui.SIZE_S, color=ui.MUTED))
     return _mini(fig, 300)
 
 
@@ -187,7 +189,7 @@ def _copula_plot(model, events: pd.DataFrame):
     C = np.asarray(_copula_cdf(model.best_family, U.ravel(), V.ravel(), model.best_theta)).reshape(U.shape)
     fig = go.Figure(go.Contour(x=g, y=g, z=C, showscale=False, hoverinfo="skip", line=dict(width=1.1),
                                contours=dict(coloring="lines", showlabels=True, start=0.1, end=0.9, size=0.2),
-                               colorscale=[[0, "#F4A259"], [1, "#7A2E0B"]]))
+                               colorscale=[[0, ui.CLASS_COLOURS["Moderately dry"]], [1, ui.CLASS_COLOURS["Extremely dry"]]]))
     fig.add_trace(go.Scatter(x=u, y=v, mode="markers", marker=dict(size=7, color=ui.INK, opacity=0.6),
                              hovertemplate="u %{x:.2f}, v %{y:.2f}<extra></extra>"))
     fig.update_layout(title=f"Events on the unit square, {model.best_family} copula contours")
@@ -199,7 +201,7 @@ def _ssi_plot(ex: dict, scale: int, month: int):
     dist = {"loglogistic": "fisk", "gev": "genextreme"}.get(ex["family"], ex["family"])
     grid = np.linspace(max(ex["sample"].min() * 0.9, 1e-4), min(ex["sample"].max() * 1.1, 0.9999), 300)
     fig = go.Figure()
-    fig.add_trace(go.Histogram(x=ex["sample"], histnorm="probability density", marker_color="#E9E2D6",
+    fig.add_trace(go.Histogram(x=ex["sample"], histnorm="probability density", marker_color=ui.NEUTRAL,
                                marker_line=dict(color="white", width=1)))
     fig.add_trace(go.Scatter(x=grid, y=getattr(stats, dist).pdf(grid, *ex["params"]), mode="lines",
                              line=dict(color=COLOURS["SSI"], width=2), hoverinfo="skip"))
@@ -215,7 +217,7 @@ def _lag_plot(row: pd.Series):
     r = [row[f"r SPI-SSI lag {k}"] for k in lags]
     best = int(row["best lag SPI-SSI (months)"])
     fig = go.Figure(go.Bar(x=[str(k) for k in lags], y=r, text=[f"{v:.2f}" for v in r], textposition="outside",
-                           marker_color=[COLOURS["SSI"] if k == best else "#D9D2C5" for k in lags],
+                           marker_color=[COLOURS["SSI"] if k == best else ui.NEUTRAL for k in lags],
                            hovertemplate="lag %{x}: r = %{y:.3f}<extra></extra>"))
     fig.update_layout(title="Lag check: SSI shifted later by k months", yaxis=dict(range=[0, 1.05]),
                       xaxis=dict(type="category"))
@@ -258,17 +260,21 @@ def step_spi(district: str, scale: int):
     st.markdown("**(d) Zeros.** A month with no rain cannot come from a Gamma distribution, so the standard "
                 "SPI uses a mixed distribution with q = share of zero months:")
     st.latex(r"H(x) = q + (1 - q)\,G(x)")
-    ui.note(f"What this project's code does: it does not use the mixed form. Any zero total is replaced by "
-            f"0.001 mm before the Gamma fit, so H(x) = G(x). District-mean totals are rarely zero "
-            f"({ex['n_zero_all']} of {len(common.read_rainfall(district))} monthly totals in {district}; "
-            f"{ex['n_zero']} of the {ex['n']} values in the worked example below), so the difference is small.",
-            method=True)
+    ui.note(f"What this project's code does: it uses this mixed form. The Gamma distribution is fitted to the "
+            f"positive totals only, q is the share of zero totals of that calendar month, and a zero total gets "
+            f"H = q. Where a calendar month has no zero totals, q = 0 and H(x) = G(x). District-mean totals are "
+            f"rarely zero ({ex['n_zero_all']} of {len(common.read_rainfall(district))} monthly totals in {district}; "
+            f"{ex['n_zero']} of the {ex['n']} values in the worked example below), and at 3 and 6 months no total "
+            f"is zero, so the mixed form changes only a few 1-month values.", method=True)
     st.markdown("**(e) Standardise**, then classify (McKee et al. 1993):")
     st.latex(r"\text{SPI} = \Phi^{-1}\big(H(x)\big)")
     ui.note(f"<b>Worked example, {district}, SPI-{scale} in {_fmt_month(ex['year'], ex['month'])} (the driest on "
             f"record):</b> {scale}-month total x = {ex['x']:.1f} mm. The {ex['n']} values for "
             f"{calendar.month_name[ex['month']]} give A = {ex['A']:.4f}, alpha = {ex['alpha']:.3f}, "
-            f"beta = {ex['beta']:.2f} mm. G(x) = {ex['F']:.5f}, so SPI = Phi^-1({ex['F']:.5f}) = "
+            f"beta = {ex['beta']:.2f} mm (fitted to the positive totals). G(x) = {ex['G']:.5f}"
+            + (f" and q = {ex['q']:.3f}, so H(x) = q + (1 - q) G(x) = {ex['F']:.5f}" if ex["q"] > 0
+               else f"; q = 0, so H(x) = G(x)")
+            + f", and SPI = Phi^-1({ex['F']:.5f}) = "
             f"<b>{ex['spi']:.2f}</b> (dashboard value {ex['table_spi']:.2f}): {ui.class_of(ex['spi'])}.")
     c1, c2 = st.columns([1.4, 1])
     with c1:
@@ -465,8 +471,61 @@ def step_compare(district: str, scale: int):
     ui.show_chart(_lag_plot(row), "The highlighted bar is the delay at which soil moisture matches rainfall best.")
 
 
+def step_forecast():
+    """Step 11: the 12-month forecast of the Forecast page (forecast_v2.py and forecast_v2_oct26.py)."""
+    import forecast_v2_page as P                       # imported here so the Learn page loads quickly
+    t = P.tables()
+    live = t["live"]
+    st.markdown("**What it does.** Forecasts five indices (SPI-1, SPI-3, SSI-1, SSI-3 and MSDI-3) 1 to 12 months "
+                "ahead for each of the 19 NASA grid cells, with a 90% range (80% and 95% can also be chosen) and the "
+                "chance that the month is dry. "
+                "MSDI-1 is left out because the paper gives it no dry cut-off.")
+    st.markdown("**Direct method (the one shown).** Each index at month t + h is forecast straight from what is known "
+                "at the forecast month t: rain, temperature and soil wetness of the last 12 months, their 3- and "
+                "6-month means, and the calendar month of the target. Temperature is ground temperature TS for MSDI "
+                "and air temperature T2M for the others.")
+    st.latex(r"\hat y_{t+h} = f_h\big(x_{t-\ell},\ \bar x^{(3)}_t,\ \bar x^{(6)}_t,\ \sin\tfrac{2\pi M}{12},\ "
+             r"\cos\tfrac{2\pi M}{12}\big),\quad x \in \{\text{rain},\ T,\ \text{soil}\},\ \ell = 0..11,\ h = 1..12")
+    st.markdown("M is the calendar month of the target. One model per cell, index and lead.")
+    st.markdown("**Four model types** compete: ridge regression, support vector regression, random forest and "
+                "XGBoost. For each one, its settings and then the winning model are chosen by a 3-fold "
+                "cross-validation that keeps whole years together, on the training years only.")
+    st.markdown("**Range and chance of a dry month.** e₁ to eₙ are the past errors (observed minus forecast) of "
+                "the same grid cell, index and lead, from the held-out months of all test blocks. The range is the "
+                "forecast plus the lower and upper quantiles of these errors, and the chance of a dry month is the "
+                "share of them that would take the forecast to the dry cut-off c or below (c = -1 for SPI and SSI; "
+                "below -1.3 for MSDI-3). No normal curve is assumed.")
+    st.latex(r"\text{90\% range} = \big[\,\hat y + q_{0.05}(e),\ \hat y + q_{0.95}(e)\,\big],\qquad "
+             r"P(\text{dry}) = \frac1n\sum_{i=1}^{n} \mathbf{1}\big(\hat y + e_i \le c\big)")
+    st.markdown("**Testing.** 11 blocks of about 4 years are held out in turn, with 12 months left out on each side of "
+                "a block, and all scores use the held-out forecasts only. Skill compares the forecast with the normal "
+                "for the calendar month (climatology); the 95% confidence intervals of the scores come from resampling whole years.")
+    st.latex(r"\text{skill} = 1 - \frac{\text{MSE}_{\text{forecast}}}{\text{MSE}_{\text{climatology}}},\qquad "
+             r"\text{BSS} = 1 - \frac{\text{BS}}{\text{BS}_{\text{clim}}},\qquad \text{BS} = \frac1n\sum (p_i - o_i)^2")
+    st.markdown("A lead is green on the Forecast page when the interval skill of its 90% range is 0.25 or more, amber "
+                "from 0.10 up to below 0.25, and grey below 0.10. The range sharper than climatology is the green "
+                "leads in a row from 1 month ahead.")
+    st.markdown("**Two-stage method (comparison only).** Forecasts rain, soil and ground temperature first, then "
+                "turns them into indices with the fixed fits. It runs wet: it forecasts average rain, and average "
+                "rain gives a wetter index than a typical month, so it misses droughts. The direct method beat it "
+                "at almost every lead.")
+    if t["direct"] is not None:
+        ui.show_chart(P.skill_chart(t, "SPI3", 1), "Example, SPI-3: skill falls with months ahead. Where the coloured "
+                      "line meets the dashed line the forecast is no better than the normal for the month.",
+                      key="learn_fc_skill")
+    if live is not None:
+        origin = pd.Period(live["forecast origin"].iloc[0], freq="M")
+        months = pd.PeriodIndex(live["month"], freq="M")
+        st.info(f"**Data behind the current forecast.** NASA POWER monthly (MERRA-2), January 1984 to "
+                f"{origin.strftime('%B %Y')}, the latest month published. It forecasts {months.min().strftime('%b %Y')} "
+                f"to {months.max().strftime('%b %Y')}. The indices of new months use the distributions fitted on "
+                "1984-2025, never refitted, so old and new values stay comparable.")
+    else:
+        st.info("The current forecast file is not available.")
+
+
 def step_limitations():
-    """Step 11: limitations."""
+    """Step 12: limitations."""
     st.markdown(
         "- **Shared grid cells.** NASA POWER cells are about 50 km wide. Six pairs of small districts fall in "
         "the same cell and have identical series: Batticaloa/Polonnaruwa, Colombo/Gampaha, Jaffna/Kilinochchi, "
@@ -479,6 +538,8 @@ def step_limitations():
         "selected family in most districts.\n"
         "- **Model data, not gauges.** SPI and SSI both come from the NASA POWER system, so part of their "
         "agreement is built in. The data are retrospective (2-3 months behind), not a forecast.\n"
+        "- **Forecast range.** The forecast is useful only a few months ahead (the green tiles on the Forecast "
+        "page). Beyond that, part of the apparent skill comes from the January 2006 change in NASA's rainfall data.\n"
         "- **Short record.** Return periods beyond about 40 years go past the 1984-2025 record.")
 
 
@@ -511,10 +572,13 @@ def _how_to_use():
     st.markdown(
         "- **Sidebar**: pick the district, the index for the Overview map, the time window (1, 3 or 6 months) "
         "and the years shown in the time-series charts. Every page follows these choices.\n"
-        "- **Overview**: national status first (cards and district tiles), then the map, then details.\n"
+        "- **Overview**: the national map first, then the cards, the district status map and details.\n"
         "- **Rainfall / Soil moisture / Rainfall + heat**: one page per index, each with a national map, a "
         "district analysis and the drought events. Rainfall also shows return periods.\n"
         "- **Compare indices**: SPI, SSI and MSDI together.\n"
+        "- **Forecast**: what is coming in the next 12 months for five indices, the chance of a dry month and "
+        "how far ahead the range is sharper than climatology. The test results sit in its interval table and its "
+        "\"Supporting evidence\" box.\n"
         "- **Colours**: brown = drier than normal, light = near normal, blue = wetter. SPI and SSI share the classes "
         "in the sidebar; MSDI has three of its own, from the paper's Table 4. Hover any chart for exact "
         "values.")
@@ -540,7 +604,8 @@ def page_learn():
         ("8. MSDI step by step: the published method", lambda: step_msdi(district, scale)),
         ("9. MSDI classes: the paper's Table 4 cut-offs", step_thresholds),
         ("10. Comparing the three indices, and how to read the results", lambda: step_compare(district, scale)),
-        ("11. Limitations", step_limitations),
+        ("11. Forecasting five indices up to 12 months ahead", step_forecast),
+        ("12. Limitations", step_limitations),
     ]
     for title, body in steps:
         with st.expander(title):

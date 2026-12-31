@@ -8,6 +8,12 @@ matplotlib>=3.8        # 3.10.3; static PNG figures from the analysis scripts
 geopandas>=0.14        # 1.1.4; district boundaries
 shapely>=2.0           # 2.1.2
 openpyxl>=3.1          # 3.1.5; reads the district .xlsx files
+scikit-learn>=1.5      # 1.6.1; forecasting, and reading the saved forecast models (same version is safest)
+joblib>=1.4            # 1.5.3; saved forecast models
+xgboost>=2.0           # 2.1.4; forecasting
 
 # Only for the NASA POWER download pipelines
 requests>=2.31         # 2.32.5
+
+# pandas 3 colours tables (Styler.background_gradient) only with matplotlib 3.10.5 or newer
+matplotlib>=3.10.5     # 3.11.2

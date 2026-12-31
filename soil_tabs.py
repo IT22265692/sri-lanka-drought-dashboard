@@ -132,10 +132,11 @@ def _lag_table(district: str, spi_by_scale: dict) -> pd.DataFrame:
 def _lag_chart(lag_df: pd.DataFrame):
     """Grouped bars: correlation for each lag, one group per scale."""
     fig = go.Figure()
-    shades = {-1: "#C6DBEF", 0: "#6BAED6", 1: "#2171B5", 2: "#08306B"}
+    shades = {-1: ui.hex_rgba(ui.CLASS_COLOURS["Moderately wet"], 0.55), 0: ui.CLASS_COLOURS["Moderately wet"],
+              1: ui.CLASS_COLOURS["Very wet"], 2: ui.CLASS_COLOURS["Extremely wet"]}
     for lag, sub in lag_df.groupby("lag"):
         fig.add_trace(go.Bar(x=sub["pair"], y=sub["r"], name=f"lag {lag:+d} month(s)",
-                             marker_color=shades.get(lag, "#999"), marker_line=dict(color="white", width=2),
+                             marker_color=shades.get(lag, ui.MUTED), marker_line=dict(color="white", width=2),
                              hovertemplate="%{x}, lag " + f"{lag:+d}" + ": r = %{y:.3f}<extra></extra>"))
     fig.update_layout(barmode="group", title="Correlation of SPI(t) with SSI(t + lag)",
                       yaxis=dict(range=[0, 1]))
