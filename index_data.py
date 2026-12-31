@@ -42,11 +42,12 @@ import msdi_analysis as M
 import thresholds
 from common import list_districts                      # noqa: F401  (re-exported for the pages)
 from spi_copula_analysis import compute_spi, extract_drought_events, model_from_events, spi_category
+from spi_mixed import compute_spi_mixed     # SPI with zero-rain months (mixed distribution), Dec 2026
 from ssi_analysis import compute_ssi
 from theme import INDEX_COLOURS
 
 MSDI_CACHE = common.CACHE_DIR / "msdi_fits.pkl"
-TABLE_CACHE = common.CACHE_DIR / "index_tables.pkl"
+TABLE_CACHE = common.CACHE_DIR / "index_tables_mixed_spi.pkl"   # was index_tables.pkl (original SPI), kept unchanged
 
 MSDI_TEMP = M.TEMP_COL            # the paper's ground temperature (NASA POWER TS)
 SCALES = common.SCALES            # SPI and SSI
@@ -71,7 +72,7 @@ INDEX_INFO = {
 
 def spi_series(district: str, scale: int) -> pd.DataFrame:
     """SPI-k for one district: Year, Month, value."""
-    s = compute_spi(common.read_rainfall(district), scale=scale)
+    s = compute_spi_mixed(common.read_rainfall(district), scale=scale)
     return s[["Year", "Month", f"SPI{scale}"]].rename(columns={f"SPI{scale}": "value"})
 
 

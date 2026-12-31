@@ -1,0 +1,199 @@
+index,outcome,season,period,dry_if_season_mean_at_or_below,cut_source,hits,misses,false_alarms,correct_rejections,n,hit_rate,false_alarm_rate
+SPI-1,log_production,Maha,all,-0.5,task,4,171,5,342,522,0.022857142857142857,0.01440922190201729
+SPI-1,log_production,Maha,all,-1.0,task,0,175,0,347,522,0.0,0.0
+SPI-1,log_production,Maha,to_Yala_2018,-0.5,task,4,120,3,220,347,0.03225806451612903,0.013452914798206279
+SPI-1,log_production,Maha,to_Yala_2018,-1.0,task,0,124,0,223,347,0.0,0.0
+SPI-1,log_production,Maha,from_Maha_2018_19,-0.5,task,1,74,1,99,175,0.013333333333333334,0.01
+SPI-1,log_production,Maha,from_Maha_2018_19,-1.0,task,0,75,0,100,175,0.0,0.0
+SPI-1,log_production,Yala,all,-0.5,task,12,156,5,304,477,0.07142857142857142,0.016181229773462782
+SPI-1,log_production,Yala,all,-1.0,task,0,168,1,308,477,0.0,0.003236245954692557
+SPI-1,log_production,Yala,to_Yala_2018,-0.5,task,7,113,5,208,333,0.058333333333333334,0.023474178403755867
+SPI-1,log_production,Yala,to_Yala_2018,-1.0,task,0,120,1,212,333,0.0,0.004694835680751174
+SPI-1,log_production,Yala,from_Maha_2018_19,-0.5,task,4,44,1,95,144,0.08333333333333333,0.010416666666666666
+SPI-1,log_production,Yala,from_Maha_2018_19,-1.0,task,0,48,0,96,144,0.0,0.0
+SPI-1,avg_yield_kg_per_ha,Maha,all,-0.5,task,2,173,7,340,522,0.011428571428571429,0.020172910662824207
+SPI-1,avg_yield_kg_per_ha,Maha,all,-1.0,task,0,175,0,347,522,0.0,0.0
+SPI-1,avg_yield_kg_per_ha,Maha,to_Yala_2018,-0.5,task,3,121,4,219,347,0.024193548387096774,0.017937219730941704
+SPI-1,avg_yield_kg_per_ha,Maha,to_Yala_2018,-1.0,task,0,124,0,223,347,0.0,0.0
+SPI-1,avg_yield_kg_per_ha,Maha,from_Maha_2018_19,-0.5,task,1,74,1,99,175,0.013333333333333334,0.01
+SPI-1,avg_yield_kg_per_ha,Maha,from_Maha_2018_19,-1.0,task,0,75,0,100,175,0.0,0.0
+SPI-1,avg_yield_kg_per_ha,Yala,all,-0.5,task,9,159,8,301,477,0.05357142857142857,0.025889967637540454
+SPI-1,avg_yield_kg_per_ha,Yala,all,-1.0,task,1,167,0,309,477,0.005952380952380952,0.0
+SPI-1,avg_yield_kg_per_ha,Yala,to_Yala_2018,-0.5,task,8,112,4,209,333,0.06666666666666667,0.018779342723004695
+SPI-1,avg_yield_kg_per_ha,Yala,to_Yala_2018,-1.0,task,1,119,0,213,333,0.008333333333333333,0.0
+SPI-1,avg_yield_kg_per_ha,Yala,from_Maha_2018_19,-0.5,task,1,47,4,92,144,0.020833333333333332,0.041666666666666664
+SPI-1,avg_yield_kg_per_ha,Yala,from_Maha_2018_19,-1.0,task,0,48,0,96,144,0.0,0.0
+SPI-1,harvest_ratio,Maha,all,-0.5,task,7,168,2,345,522,0.04,0.005763688760806916
+SPI-1,harvest_ratio,Maha,all,-1.0,task,0,175,0,347,522,0.0,0.0
+SPI-1,harvest_ratio,Maha,to_Yala_2018,-0.5,task,7,117,0,223,347,0.056451612903225805,0.0
+SPI-1,harvest_ratio,Maha,to_Yala_2018,-1.0,task,0,124,0,223,347,0.0,0.0
+SPI-1,harvest_ratio,Maha,from_Maha_2018_19,-0.5,task,1,74,1,99,175,0.013333333333333334,0.01
+SPI-1,harvest_ratio,Maha,from_Maha_2018_19,-1.0,task,0,75,0,100,175,0.0,0.0
+SPI-1,harvest_ratio,Yala,all,-0.5,task,13,155,4,305,477,0.07738095238095238,0.012944983818770227
+SPI-1,harvest_ratio,Yala,all,-1.0,task,1,167,0,309,477,0.005952380952380952,0.0
+SPI-1,harvest_ratio,Yala,to_Yala_2018,-0.5,task,9,111,3,210,333,0.075,0.014084507042253521
+SPI-1,harvest_ratio,Yala,to_Yala_2018,-1.0,task,1,119,0,213,333,0.008333333333333333,0.0
+SPI-1,harvest_ratio,Yala,from_Maha_2018_19,-0.5,task,4,44,1,95,144,0.08333333333333333,0.010416666666666666
+SPI-1,harvest_ratio,Yala,from_Maha_2018_19,-1.0,task,0,48,0,96,144,0.0,0.0
+SPI-3,log_production,Maha,all,-0.5,task,23,152,10,337,522,0.13142857142857142,0.02881844380403458
+SPI-3,log_production,Maha,all,-1.0,task,4,171,0,347,522,0.022857142857142857,0.0
+SPI-3,log_production,Maha,to_Yala_2018,-0.5,task,25,99,6,217,347,0.20161290322580644,0.026905829596412557
+SPI-3,log_production,Maha,to_Yala_2018,-1.0,task,4,120,0,223,347,0.03225806451612903,0.0
+SPI-3,log_production,Maha,from_Maha_2018_19,-0.5,task,1,74,1,99,175,0.013333333333333334,0.01
+SPI-3,log_production,Maha,from_Maha_2018_19,-1.0,task,0,75,0,100,175,0.0,0.0
+SPI-3,log_production,Yala,all,-0.5,task,19,149,16,293,477,0.1130952380952381,0.05177993527508091
+SPI-3,log_production,Yala,all,-1.0,task,9,159,6,303,477,0.05357142857142857,0.019417475728155338
+SPI-3,log_production,Yala,to_Yala_2018,-0.5,task,9,111,9,204,333,0.075,0.04225352112676056
+SPI-3,log_production,Yala,to_Yala_2018,-1.0,task,1,119,3,210,333,0.008333333333333333,0.014084507042253521
+SPI-3,log_production,Yala,from_Maha_2018_19,-0.5,task,11,37,6,90,144,0.22916666666666666,0.0625
+SPI-3,log_production,Yala,from_Maha_2018_19,-1.0,task,7,41,4,92,144,0.14583333333333334,0.041666666666666664
+SPI-3,avg_yield_kg_per_ha,Maha,all,-0.5,task,9,166,24,323,522,0.05142857142857143,0.069164265129683
+SPI-3,avg_yield_kg_per_ha,Maha,all,-1.0,task,1,174,3,344,522,0.005714285714285714,0.008645533141210375
+SPI-3,avg_yield_kg_per_ha,Maha,to_Yala_2018,-0.5,task,13,111,18,205,347,0.10483870967741936,0.08071748878923767
+SPI-3,avg_yield_kg_per_ha,Maha,to_Yala_2018,-1.0,task,1,123,3,220,347,0.008064516129032258,0.013452914798206279
+SPI-3,avg_yield_kg_per_ha,Maha,from_Maha_2018_19,-0.5,task,1,74,1,99,175,0.013333333333333334,0.01
+SPI-3,avg_yield_kg_per_ha,Maha,from_Maha_2018_19,-1.0,task,0,75,0,100,175,0.0,0.0
+SPI-3,avg_yield_kg_per_ha,Yala,all,-0.5,task,12,156,23,286,477,0.07142857142857142,0.0744336569579288
+SPI-3,avg_yield_kg_per_ha,Yala,all,-1.0,task,4,164,11,298,477,0.023809523809523808,0.03559870550161812
+SPI-3,avg_yield_kg_per_ha,Yala,to_Yala_2018,-0.5,task,10,110,8,205,333,0.08333333333333333,0.03755868544600939
+SPI-3,avg_yield_kg_per_ha,Yala,to_Yala_2018,-1.0,task,3,117,1,212,333,0.025,0.004694835680751174
+SPI-3,avg_yield_kg_per_ha,Yala,from_Maha_2018_19,-0.5,task,8,40,9,87,144,0.16666666666666666,0.09375
+SPI-3,avg_yield_kg_per_ha,Yala,from_Maha_2018_19,-1.0,task,4,44,7,89,144,0.08333333333333333,0.07291666666666667
+SPI-3,harvest_ratio,Maha,all,-0.5,task,25,150,8,339,522,0.14285714285714285,0.023054755043227664
+SPI-3,harvest_ratio,Maha,all,-1.0,task,4,171,0,347,522,0.022857142857142857,0.0
+SPI-3,harvest_ratio,Maha,to_Yala_2018,-0.5,task,24,100,7,216,347,0.1935483870967742,0.03139013452914798
+SPI-3,harvest_ratio,Maha,to_Yala_2018,-1.0,task,4,120,0,223,347,0.03225806451612903,0.0
+SPI-3,harvest_ratio,Maha,from_Maha_2018_19,-0.5,task,1,74,1,99,175,0.013333333333333334,0.01
+SPI-3,harvest_ratio,Maha,from_Maha_2018_19,-1.0,task,0,75,0,100,175,0.0,0.0
+SPI-3,harvest_ratio,Yala,all,-0.5,task,21,147,14,295,477,0.125,0.045307443365695796
+SPI-3,harvest_ratio,Yala,all,-1.0,task,10,158,5,304,477,0.05952380952380952,0.016181229773462782
+SPI-3,harvest_ratio,Yala,to_Yala_2018,-0.5,task,11,109,7,206,333,0.09166666666666666,0.03286384976525822
+SPI-3,harvest_ratio,Yala,to_Yala_2018,-1.0,task,3,117,1,212,333,0.025,0.004694835680751174
+SPI-3,harvest_ratio,Yala,from_Maha_2018_19,-0.5,task,15,33,2,94,144,0.3125,0.020833333333333332
+SPI-3,harvest_ratio,Yala,from_Maha_2018_19,-1.0,task,10,38,1,95,144,0.20833333333333334,0.010416666666666666
+SSI-1,log_production,Maha,all,-0.5,task,26,149,17,330,522,0.14857142857142858,0.04899135446685879
+SSI-1,log_production,Maha,all,-1.0,task,4,171,2,345,522,0.022857142857142857,0.005763688760806916
+SSI-1,log_production,Maha,to_Yala_2018,-0.5,task,26,98,15,208,347,0.20967741935483872,0.06726457399103139
+SSI-1,log_production,Maha,to_Yala_2018,-1.0,task,6,118,0,223,347,0.04838709677419355,0.0
+SSI-1,log_production,Maha,from_Maha_2018_19,-0.5,task,1,74,1,99,175,0.013333333333333334,0.01
+SSI-1,log_production,Maha,from_Maha_2018_19,-1.0,task,0,75,0,100,175,0.0,0.0
+SSI-1,log_production,Yala,all,-0.5,task,24,144,17,292,477,0.14285714285714285,0.05501618122977346
+SSI-1,log_production,Yala,all,-1.0,task,8,160,7,302,477,0.047619047619047616,0.022653721682847898
+SSI-1,log_production,Yala,to_Yala_2018,-0.5,task,12,108,9,204,333,0.1,0.04225352112676056
+SSI-1,log_production,Yala,to_Yala_2018,-1.0,task,0,120,2,211,333,0.0,0.009389671361502348
+SSI-1,log_production,Yala,from_Maha_2018_19,-0.5,task,14,34,6,90,144,0.2916666666666667,0.0625
+SSI-1,log_production,Yala,from_Maha_2018_19,-1.0,task,8,40,5,91,144,0.16666666666666666,0.052083333333333336
+SSI-1,avg_yield_kg_per_ha,Maha,all,-0.5,task,10,165,33,314,522,0.05714285714285714,0.09510086455331412
+SSI-1,avg_yield_kg_per_ha,Maha,all,-1.0,task,1,174,5,342,522,0.005714285714285714,0.01440922190201729
+SSI-1,avg_yield_kg_per_ha,Maha,to_Yala_2018,-0.5,task,15,109,26,197,347,0.12096774193548387,0.11659192825112108
+SSI-1,avg_yield_kg_per_ha,Maha,to_Yala_2018,-1.0,task,2,122,4,219,347,0.016129032258064516,0.017937219730941704
+SSI-1,avg_yield_kg_per_ha,Maha,from_Maha_2018_19,-0.5,task,1,74,1,99,175,0.013333333333333334,0.01
+SSI-1,avg_yield_kg_per_ha,Maha,from_Maha_2018_19,-1.0,task,0,75,0,100,175,0.0,0.0
+SSI-1,avg_yield_kg_per_ha,Yala,all,-0.5,task,12,156,29,280,477,0.07142857142857142,0.09385113268608414
+SSI-1,avg_yield_kg_per_ha,Yala,all,-1.0,task,2,166,13,296,477,0.011904761904761904,0.042071197411003236
+SSI-1,avg_yield_kg_per_ha,Yala,to_Yala_2018,-0.5,task,10,110,11,202,333,0.08333333333333333,0.051643192488262914
+SSI-1,avg_yield_kg_per_ha,Yala,to_Yala_2018,-1.0,task,1,119,1,212,333,0.008333333333333333,0.004694835680751174
+SSI-1,avg_yield_kg_per_ha,Yala,from_Maha_2018_19,-0.5,task,8,40,12,84,144,0.16666666666666666,0.125
+SSI-1,avg_yield_kg_per_ha,Yala,from_Maha_2018_19,-1.0,task,5,43,8,88,144,0.10416666666666667,0.08333333333333333
+SSI-1,harvest_ratio,Maha,all,-0.5,task,32,143,11,336,522,0.18285714285714286,0.03170028818443804
+SSI-1,harvest_ratio,Maha,all,-1.0,task,6,169,0,347,522,0.03428571428571429,0.0
+SSI-1,harvest_ratio,Maha,to_Yala_2018,-0.5,task,26,98,15,208,347,0.20967741935483872,0.06726457399103139
+SSI-1,harvest_ratio,Maha,to_Yala_2018,-1.0,task,6,118,0,223,347,0.04838709677419355,0.0
+SSI-1,harvest_ratio,Maha,from_Maha_2018_19,-0.5,task,1,74,1,99,175,0.013333333333333334,0.01
+SSI-1,harvest_ratio,Maha,from_Maha_2018_19,-1.0,task,0,75,0,100,175,0.0,0.0
+SSI-1,harvest_ratio,Yala,all,-0.5,task,26,142,15,294,477,0.15476190476190477,0.04854368932038835
+SSI-1,harvest_ratio,Yala,all,-1.0,task,11,157,4,305,477,0.06547619047619048,0.012944983818770227
+SSI-1,harvest_ratio,Yala,to_Yala_2018,-0.5,task,12,108,9,204,333,0.1,0.04225352112676056
+SSI-1,harvest_ratio,Yala,to_Yala_2018,-1.0,task,2,118,0,213,333,0.016666666666666666,0.0
+SSI-1,harvest_ratio,Yala,from_Maha_2018_19,-0.5,task,18,30,2,94,144,0.375,0.020833333333333332
+SSI-1,harvest_ratio,Yala,from_Maha_2018_19,-1.0,task,12,36,1,95,144,0.25,0.010416666666666666
+SSI-3,log_production,Maha,all,-0.5,task,25,150,10,337,522,0.14285714285714285,0.02881844380403458
+SSI-3,log_production,Maha,all,-1.0,task,8,167,2,345,522,0.045714285714285714,0.005763688760806916
+SSI-3,log_production,Maha,to_Yala_2018,-0.5,task,24,100,11,212,347,0.1935483870967742,0.04932735426008968
+SSI-3,log_production,Maha,to_Yala_2018,-1.0,task,10,114,0,223,347,0.08064516129032258,0.0
+SSI-3,log_production,Maha,from_Maha_2018_19,-0.5,task,0,75,0,100,175,0.0,0.0
+SSI-3,log_production,Maha,from_Maha_2018_19,-1.0,task,0,75,0,100,175,0.0,0.0
+SSI-3,log_production,Yala,all,-0.5,task,22,146,15,294,477,0.13095238095238096,0.04854368932038835
+SSI-3,log_production,Yala,all,-1.0,task,8,160,8,301,477,0.047619047619047616,0.025889967637540454
+SSI-3,log_production,Yala,to_Yala_2018,-0.5,task,9,111,7,206,333,0.075,0.03286384976525822
+SSI-3,log_production,Yala,to_Yala_2018,-1.0,task,0,120,3,210,333,0.0,0.014084507042253521
+SSI-3,log_production,Yala,from_Maha_2018_19,-0.5,task,14,34,7,89,144,0.2916666666666667,0.07291666666666667
+SSI-3,log_production,Yala,from_Maha_2018_19,-1.0,task,8,40,5,91,144,0.16666666666666666,0.052083333333333336
+SSI-3,avg_yield_kg_per_ha,Maha,all,-0.5,task,8,167,27,320,522,0.045714285714285714,0.07780979827089338
+SSI-3,avg_yield_kg_per_ha,Maha,all,-1.0,task,3,172,7,340,522,0.017142857142857144,0.020172910662824207
+SSI-3,avg_yield_kg_per_ha,Maha,to_Yala_2018,-0.5,task,13,111,22,201,347,0.10483870967741936,0.09865470852017937
+SSI-3,avg_yield_kg_per_ha,Maha,to_Yala_2018,-1.0,task,4,120,6,217,347,0.03225806451612903,0.026905829596412557
+SSI-3,avg_yield_kg_per_ha,Maha,from_Maha_2018_19,-0.5,task,0,75,0,100,175,0.0,0.0
+SSI-3,avg_yield_kg_per_ha,Maha,from_Maha_2018_19,-1.0,task,0,75,0,100,175,0.0,0.0
+SSI-3,avg_yield_kg_per_ha,Yala,all,-0.5,task,9,159,28,281,477,0.05357142857142857,0.09061488673139159
+SSI-3,avg_yield_kg_per_ha,Yala,all,-1.0,task,1,167,15,294,477,0.005952380952380952,0.04854368932038835
+SSI-3,avg_yield_kg_per_ha,Yala,to_Yala_2018,-0.5,task,7,113,9,204,333,0.058333333333333334,0.04225352112676056
+SSI-3,avg_yield_kg_per_ha,Yala,to_Yala_2018,-1.0,task,0,120,3,210,333,0.0,0.014084507042253521
+SSI-3,avg_yield_kg_per_ha,Yala,from_Maha_2018_19,-0.5,task,8,40,13,83,144,0.16666666666666666,0.13541666666666666
+SSI-3,avg_yield_kg_per_ha,Yala,from_Maha_2018_19,-1.0,task,5,43,8,88,144,0.10416666666666667,0.08333333333333333
+SSI-3,harvest_ratio,Maha,all,-0.5,task,28,147,7,340,522,0.16,0.020172910662824207
+SSI-3,harvest_ratio,Maha,all,-1.0,task,10,165,0,347,522,0.05714285714285714,0.0
+SSI-3,harvest_ratio,Maha,to_Yala_2018,-0.5,task,21,103,14,209,347,0.1693548387096774,0.06278026905829596
+SSI-3,harvest_ratio,Maha,to_Yala_2018,-1.0,task,10,114,0,223,347,0.08064516129032258,0.0
+SSI-3,harvest_ratio,Maha,from_Maha_2018_19,-0.5,task,0,75,0,100,175,0.0,0.0
+SSI-3,harvest_ratio,Maha,from_Maha_2018_19,-1.0,task,0,75,0,100,175,0.0,0.0
+SSI-3,harvest_ratio,Yala,all,-0.5,task,23,145,14,295,477,0.13690476190476192,0.045307443365695796
+SSI-3,harvest_ratio,Yala,all,-1.0,task,10,158,6,303,477,0.05952380952380952,0.019417475728155338
+SSI-3,harvest_ratio,Yala,to_Yala_2018,-0.5,task,8,112,8,205,333,0.06666666666666667,0.03755868544600939
+SSI-3,harvest_ratio,Yala,to_Yala_2018,-1.0,task,1,119,2,211,333,0.008333333333333333,0.009389671361502348
+SSI-3,harvest_ratio,Yala,from_Maha_2018_19,-0.5,task,18,30,3,93,144,0.375,0.03125
+SSI-3,harvest_ratio,Yala,from_Maha_2018_19,-1.0,task,12,36,1,95,144,0.25,0.010416666666666666
+MSDI-3 (published),log_production,Maha,all,-0.5,task,167,8,339,8,522,0.9542857142857143,0.9769452449567724
+MSDI-3 (published),log_production,Maha,all,-1.0,task,138,37,273,74,522,0.7885714285714286,0.7867435158501441
+MSDI-3 (published),log_production,Maha,all,-1.3,Table 4 (MSDI-3),65,110,121,226,522,0.37142857142857144,0.34870317002881845
+MSDI-3 (published),log_production,Maha,to_Yala_2018,-0.5,task,122,2,221,2,347,0.9838709677419355,0.9910313901345291
+MSDI-3 (published),log_production,Maha,to_Yala_2018,-1.0,task,116,8,198,25,347,0.9354838709677419,0.8878923766816144
+MSDI-3 (published),log_production,Maha,to_Yala_2018,-1.3,Table 4 (MSDI-3),66,58,87,136,347,0.532258064516129,0.3901345291479821
+MSDI-3 (published),log_production,Maha,from_Maha_2018_19,-0.5,task,69,6,94,6,175,0.92,0.94
+MSDI-3 (published),log_production,Maha,from_Maha_2018_19,-1.0,task,41,34,56,44,175,0.5466666666666666,0.56
+MSDI-3 (published),log_production,Maha,from_Maha_2018_19,-1.3,Table 4 (MSDI-3),15,60,18,82,175,0.2,0.18
+MSDI-3 (published),log_production,Yala,all,-0.5,task,146,22,248,61,477,0.8690476190476191,0.8025889967637541
+MSDI-3 (published),log_production,Yala,all,-1.0,task,41,127,85,224,477,0.24404761904761904,0.2750809061488673
+MSDI-3 (published),log_production,Yala,all,-1.3,Table 4 (MSDI-3),3,165,20,289,477,0.017857142857142856,0.06472491909385113
+MSDI-3 (published),log_production,Yala,to_Yala_2018,-0.5,task,109,11,184,29,333,0.9083333333333333,0.863849765258216
+MSDI-3 (published),log_production,Yala,to_Yala_2018,-1.0,task,29,91,79,134,333,0.24166666666666667,0.37089201877934275
+MSDI-3 (published),log_production,Yala,to_Yala_2018,-1.3,Table 4 (MSDI-3),3,117,20,193,333,0.025,0.09389671361502347
+MSDI-3 (published),log_production,Yala,from_Maha_2018_19,-0.5,task,36,12,65,31,144,0.75,0.6770833333333334
+MSDI-3 (published),log_production,Yala,from_Maha_2018_19,-1.0,task,11,37,7,89,144,0.22916666666666666,0.07291666666666667
+MSDI-3 (published),log_production,Yala,from_Maha_2018_19,-1.3,Table 4 (MSDI-3),0,48,0,96,144,0.0,0.0
+MSDI-3 (published),avg_yield_kg_per_ha,Maha,all,-0.5,task,170,5,336,11,522,0.9714285714285714,0.968299711815562
+MSDI-3 (published),avg_yield_kg_per_ha,Maha,all,-1.0,task,140,35,271,76,522,0.8,0.7809798270893372
+MSDI-3 (published),avg_yield_kg_per_ha,Maha,all,-1.3,Table 4 (MSDI-3),70,105,116,231,522,0.4,0.33429394812680113
+MSDI-3 (published),avg_yield_kg_per_ha,Maha,to_Yala_2018,-0.5,task,123,1,220,3,347,0.9919354838709677,0.9865470852017937
+MSDI-3 (published),avg_yield_kg_per_ha,Maha,to_Yala_2018,-1.0,task,113,11,201,22,347,0.9112903225806451,0.9013452914798207
+MSDI-3 (published),avg_yield_kg_per_ha,Maha,to_Yala_2018,-1.3,Table 4 (MSDI-3),54,70,99,124,347,0.43548387096774194,0.4439461883408072
+MSDI-3 (published),avg_yield_kg_per_ha,Maha,from_Maha_2018_19,-0.5,task,72,3,91,9,175,0.96,0.91
+MSDI-3 (published),avg_yield_kg_per_ha,Maha,from_Maha_2018_19,-1.0,task,47,28,50,50,175,0.6266666666666667,0.5
+MSDI-3 (published),avg_yield_kg_per_ha,Maha,from_Maha_2018_19,-1.3,Table 4 (MSDI-3),18,57,15,85,175,0.24,0.15
+MSDI-3 (published),avg_yield_kg_per_ha,Yala,all,-0.5,task,146,22,248,61,477,0.8690476190476191,0.8025889967637541
+MSDI-3 (published),avg_yield_kg_per_ha,Yala,all,-1.0,task,47,121,79,230,477,0.27976190476190477,0.255663430420712
+MSDI-3 (published),avg_yield_kg_per_ha,Yala,all,-1.3,Table 4 (MSDI-3),7,161,16,293,477,0.041666666666666664,0.05177993527508091
+MSDI-3 (published),avg_yield_kg_per_ha,Yala,to_Yala_2018,-0.5,task,111,9,182,31,333,0.925,0.8544600938967136
+MSDI-3 (published),avg_yield_kg_per_ha,Yala,to_Yala_2018,-1.0,task,38,82,70,143,333,0.31666666666666665,0.3286384976525822
+MSDI-3 (published),avg_yield_kg_per_ha,Yala,to_Yala_2018,-1.3,Table 4 (MSDI-3),7,113,16,197,333,0.058333333333333334,0.07511737089201878
+MSDI-3 (published),avg_yield_kg_per_ha,Yala,from_Maha_2018_19,-0.5,task,38,10,63,33,144,0.7916666666666666,0.65625
+MSDI-3 (published),avg_yield_kg_per_ha,Yala,from_Maha_2018_19,-1.0,task,10,38,8,88,144,0.20833333333333334,0.08333333333333333
+MSDI-3 (published),avg_yield_kg_per_ha,Yala,from_Maha_2018_19,-1.3,Table 4 (MSDI-3),0,48,0,96,144,0.0,0.0
+MSDI-3 (published),harvest_ratio,Maha,all,-0.5,task,166,9,340,7,522,0.9485714285714286,0.9798270893371758
+MSDI-3 (published),harvest_ratio,Maha,all,-1.0,task,140,35,271,76,522,0.8,0.7809798270893372
+MSDI-3 (published),harvest_ratio,Maha,all,-1.3,Table 4 (MSDI-3),66,109,120,227,522,0.37714285714285717,0.345821325648415
+MSDI-3 (published),harvest_ratio,Maha,to_Yala_2018,-0.5,task,121,3,222,1,347,0.9758064516129032,0.9955156950672646
+MSDI-3 (published),harvest_ratio,Maha,to_Yala_2018,-1.0,task,115,9,199,24,347,0.9274193548387096,0.8923766816143498
+MSDI-3 (published),harvest_ratio,Maha,to_Yala_2018,-1.3,Table 4 (MSDI-3),69,55,84,139,347,0.5564516129032258,0.37668161434977576
+MSDI-3 (published),harvest_ratio,Maha,from_Maha_2018_19,-0.5,task,69,6,94,6,175,0.92,0.94
+MSDI-3 (published),harvest_ratio,Maha,from_Maha_2018_19,-1.0,task,33,42,64,36,175,0.44,0.64
+MSDI-3 (published),harvest_ratio,Maha,from_Maha_2018_19,-1.3,Table 4 (MSDI-3),13,62,20,80,175,0.17333333333333334,0.2
+MSDI-3 (published),harvest_ratio,Yala,all,-0.5,task,142,26,252,57,477,0.8452380952380952,0.8155339805825242
+MSDI-3 (published),harvest_ratio,Yala,all,-1.0,task,42,126,84,225,477,0.25,0.27184466019417475
+MSDI-3 (published),harvest_ratio,Yala,all,-1.3,Table 4 (MSDI-3),6,162,17,292,477,0.03571428571428571,0.05501618122977346
+MSDI-3 (published),harvest_ratio,Yala,to_Yala_2018,-0.5,task,106,14,187,26,333,0.8833333333333333,0.8779342723004695
+MSDI-3 (published),harvest_ratio,Yala,to_Yala_2018,-1.0,task,40,80,68,145,333,0.3333333333333333,0.3192488262910798
+MSDI-3 (published),harvest_ratio,Yala,to_Yala_2018,-1.3,Table 4 (MSDI-3),8,112,15,198,333,0.06666666666666667,0.07042253521126761
+MSDI-3 (published),harvest_ratio,Yala,from_Maha_2018_19,-0.5,task,35,13,66,30,144,0.7291666666666666,0.6875
+MSDI-3 (published),harvest_ratio,Yala,from_Maha_2018_19,-1.0,task,7,41,11,85,144,0.14583333333333334,0.11458333333333333
+MSDI-3 (published),harvest_ratio,Yala,from_Maha_2018_19,-1.3,Table 4 (MSDI-3),0,48,0,96,144,0.0,0.0

@@ -1,0 +1,121 @@
+index,feature,outcome,season,version,period,flagged_cells,flood_seasons,rho_pooled,p_block_perm,n_pairs,n_districts,n_years
+SPI-1,mean,log_production,Maha,detrended,all,included,included,0.07857734962149943,0.5712857428514297,522,25,21
+SPI-1,mean,log_production,Maha,detrended,all,included,excluded,0.06131316985626899,0.6462707458508299,447,25,18
+SPI-1,mean,log_production,Maha,detrended,all,excluded,included,0.08450657600748081,0.5372925414917017,516,25,21
+SPI-1,mean,log_production,Maha,detrended,all,excluded,excluded,0.061638758291647784,0.6452709458108379,443,25,18
+SPI-1,mean,log_production,Yala,detrended,all,included,included,0.3706539360294275,0.003599280143971206,477,24,20
+SPI-1,mean,log_production,Yala,detrended,all,included,excluded,0.298991460028246,0.024795040991801638,429,24,18
+SPI-1,mean,log_production,Yala,detrended,all,excluded,included,0.3682505424963175,0.004799040191961607,475,24,20
+SPI-1,mean,log_production,Yala,detrended,all,excluded,excluded,0.29501401778651093,0.027394521095780843,427,24,18
+SPI-1,mean,avg_yield_kg_per_ha,Maha,detrended,all,included,included,-0.254394218437866,0.08238352329534093,522,25,21
+SPI-1,mean,avg_yield_kg_per_ha,Maha,detrended,all,included,excluded,-0.3106507202242644,0.03979204159168166,447,25,18
+SPI-1,mean,avg_yield_kg_per_ha,Maha,detrended,all,excluded,included,-0.2528980115797735,0.08098380323935213,516,25,21
+SPI-1,mean,avg_yield_kg_per_ha,Maha,detrended,all,excluded,excluded,-0.3125897668660161,0.03659268146370726,443,25,18
+SPI-1,mean,avg_yield_kg_per_ha,Yala,detrended,all,included,included,0.1329580401537137,0.3213357328534293,477,24,20
+SPI-1,mean,avg_yield_kg_per_ha,Yala,detrended,all,included,excluded,0.12720384435617227,0.38852229554089185,429,24,18
+SPI-1,mean,avg_yield_kg_per_ha,Yala,detrended,all,excluded,included,0.13598277448966864,0.3089382123575285,475,24,20
+SPI-1,mean,avg_yield_kg_per_ha,Yala,detrended,all,excluded,excluded,0.1272740850600092,0.38652269546090784,427,24,18
+SPI-1,mean,harvest_ratio,Maha,detrended,all,included,included,0.10941189140528938,0.29254149170165966,522,25,21
+SPI-1,mean,harvest_ratio,Maha,detrended,all,included,excluded,0.18557423721945004,0.10637872425514897,447,25,18
+SPI-1,mean,harvest_ratio,Maha,detrended,all,excluded,included,0.10941189140528938,0.29254149170165966,522,25,21
+SPI-1,mean,harvest_ratio,Maha,detrended,all,excluded,excluded,0.18557423721945004,0.10637872425514897,447,25,18
+SPI-1,mean,harvest_ratio,Yala,detrended,all,included,included,0.2759387268203953,0.0001999600079984003,477,24,20
+SPI-1,mean,harvest_ratio,Yala,detrended,all,included,excluded,0.27837806782837954,0.0005998800239952009,429,24,18
+SPI-1,mean,harvest_ratio,Yala,detrended,all,excluded,included,0.2759387268203953,0.0001999600079984003,477,24,20
+SPI-1,mean,harvest_ratio,Yala,detrended,all,excluded,excluded,0.27837806782837954,0.0005998800239952009,429,24,18
+SPI-3,mean,log_production,Maha,detrended,all,included,included,0.13481295161887286,0.32533493301339733,522,25,21
+SPI-3,mean,log_production,Maha,detrended,all,included,excluded,0.1235940495755902,0.35192961407718454,447,25,18
+SPI-3,mean,log_production,Maha,detrended,all,excluded,included,0.13836881144367885,0.3119376124775045,516,25,21
+SPI-3,mean,log_production,Maha,detrended,all,excluded,excluded,0.12332568900910924,0.35032993401319734,443,25,18
+SPI-3,mean,log_production,Yala,detrended,all,included,included,0.3887253712823592,0.001999600079984003,477,24,20
+SPI-3,mean,log_production,Yala,detrended,all,included,excluded,0.3650808005349094,0.005398920215956809,429,24,18
+SPI-3,mean,log_production,Yala,detrended,all,excluded,included,0.387073085252187,0.0023995200959808036,475,24,20
+SPI-3,mean,log_production,Yala,detrended,all,excluded,excluded,0.3616933337796446,0.00639872025594881,427,24,18
+SPI-3,mean,avg_yield_kg_per_ha,Maha,detrended,all,included,included,-0.18828557976901125,0.20675864827034593,522,25,21
+SPI-3,mean,avg_yield_kg_per_ha,Maha,detrended,all,included,excluded,-0.2264741368545203,0.14037192561487702,447,25,18
+SPI-3,mean,avg_yield_kg_per_ha,Maha,detrended,all,excluded,included,-0.1887411196273793,0.20075984803039393,516,25,21
+SPI-3,mean,avg_yield_kg_per_ha,Maha,detrended,all,excluded,excluded,-0.22787213768353798,0.138372325534893,443,25,18
+SPI-3,mean,avg_yield_kg_per_ha,Yala,detrended,all,included,included,0.056799990889345654,0.6676664667066586,477,24,20
+SPI-3,mean,avg_yield_kg_per_ha,Yala,detrended,all,included,excluded,0.052804490735843895,0.7278544291141772,429,24,18
+SPI-3,mean,avg_yield_kg_per_ha,Yala,detrended,all,excluded,included,0.05498234228427331,0.6790641871625674,475,24,20
+SPI-3,mean,avg_yield_kg_per_ha,Yala,detrended,all,excluded,excluded,0.05040908137380234,0.7404519096180764,427,24,18
+SPI-3,mean,harvest_ratio,Maha,detrended,all,included,included,0.12438651025568814,0.21275744851029793,522,25,21
+SPI-3,mean,harvest_ratio,Maha,detrended,all,included,excluded,0.206952127081299,0.06678664267146571,447,25,18
+SPI-3,mean,harvest_ratio,Maha,detrended,all,excluded,included,0.12438651025568814,0.21275744851029793,522,25,21
+SPI-3,mean,harvest_ratio,Maha,detrended,all,excluded,excluded,0.206952127081299,0.06678664267146571,447,25,18
+SPI-3,mean,harvest_ratio,Yala,detrended,all,included,included,0.25049363029568056,0.0009998000399920016,477,24,20
+SPI-3,mean,harvest_ratio,Yala,detrended,all,included,excluded,0.22988938829270159,0.006798640271945611,429,24,18
+SPI-3,mean,harvest_ratio,Yala,detrended,all,excluded,included,0.25049363029568056,0.0009998000399920016,477,24,20
+SPI-3,mean,harvest_ratio,Yala,detrended,all,excluded,excluded,0.22988938829270159,0.006798640271945611,429,24,18
+SSI-1,mean,log_production,Maha,detrended,all,included,included,0.157835413589368,0.241751649670066,522,25,21
+SSI-1,mean,log_production,Maha,detrended,all,included,excluded,0.15715816430086682,0.23055388922215556,447,25,18
+SSI-1,mean,log_production,Maha,detrended,all,excluded,included,0.1617638841400011,0.22655468906218756,516,25,21
+SSI-1,mean,log_production,Maha,detrended,all,excluded,excluded,0.15484784725530673,0.2393521295740852,443,25,18
+SSI-1,mean,log_production,Yala,detrended,all,included,included,0.450123935536489,0.0003999200159968006,477,24,20
+SSI-1,mean,log_production,Yala,detrended,all,included,excluded,0.413529202915121,0.0011997600479904018,429,24,18
+SSI-1,mean,log_production,Yala,detrended,all,excluded,included,0.44885515970351525,0.0005998800239952009,475,24,20
+SSI-1,mean,log_production,Yala,detrended,all,excluded,excluded,0.4116165053059459,0.0013997200559888023,427,24,18
+SSI-1,mean,avg_yield_kg_per_ha,Maha,detrended,all,included,included,-0.20685414426494247,0.15876824635072986,522,25,21
+SSI-1,mean,avg_yield_kg_per_ha,Maha,detrended,all,included,excluded,-0.2433425860869181,0.11517696460707859,447,25,18
+SSI-1,mean,avg_yield_kg_per_ha,Maha,detrended,all,excluded,included,-0.20686985751135553,0.15836832633473305,516,25,21
+SSI-1,mean,avg_yield_kg_per_ha,Maha,detrended,all,excluded,excluded,-0.24520717145292167,0.10997800439912017,443,25,18
+SSI-1,mean,avg_yield_kg_per_ha,Yala,detrended,all,included,included,0.044731175210614024,0.7530493901219756,477,24,20
+SSI-1,mean,avg_yield_kg_per_ha,Yala,detrended,all,included,excluded,0.028975765615637607,0.8518296340731853,429,24,18
+SSI-1,mean,avg_yield_kg_per_ha,Yala,detrended,all,excluded,included,0.04350796220781279,0.7558488302339532,475,24,20
+SSI-1,mean,avg_yield_kg_per_ha,Yala,detrended,all,excluded,excluded,0.026985837635389042,0.8580283943211358,427,24,18
+SSI-1,mean,harvest_ratio,Maha,detrended,all,included,included,0.14683983310731286,0.15136972605478904,522,25,21
+SSI-1,mean,harvest_ratio,Maha,detrended,all,included,excluded,0.22570829912881427,0.04899020195960808,447,25,18
+SSI-1,mean,harvest_ratio,Maha,detrended,all,excluded,included,0.14683983310731286,0.15136972605478904,522,25,21
+SSI-1,mean,harvest_ratio,Maha,detrended,all,excluded,excluded,0.22570829912881427,0.04899020195960808,447,25,18
+SSI-1,mean,harvest_ratio,Yala,detrended,all,included,included,0.2672496394940845,0.0003999200159968006,477,24,20
+SSI-1,mean,harvest_ratio,Yala,detrended,all,included,excluded,0.24497477890213165,0.003599280143971206,429,24,18
+SSI-1,mean,harvest_ratio,Yala,detrended,all,excluded,included,0.2672496394940845,0.0003999200159968006,477,24,20
+SSI-1,mean,harvest_ratio,Yala,detrended,all,excluded,excluded,0.24497477890213165,0.003599280143971206,429,24,18
+SSI-3,mean,log_production,Maha,detrended,all,included,included,0.16500735953601153,0.20595880823835233,522,25,21
+SSI-3,mean,log_production,Maha,detrended,all,included,excluded,0.2002165171049665,0.11937612477504499,447,25,18
+SSI-3,mean,log_production,Maha,detrended,all,excluded,included,0.1703976895523269,0.1855628874225155,516,25,21
+SSI-3,mean,log_production,Maha,detrended,all,excluded,excluded,0.19538735910030716,0.12917416516696661,443,25,18
+SSI-3,mean,log_production,Yala,detrended,all,included,included,0.4483771841866169,0.0005998800239952009,477,24,20
+SSI-3,mean,log_production,Yala,detrended,all,included,excluded,0.408609614356125,0.0013997200559888023,429,24,18
+SSI-3,mean,log_production,Yala,detrended,all,excluded,included,0.4478603036189368,0.0005998800239952009,475,24,20
+SSI-3,mean,log_production,Yala,detrended,all,excluded,excluded,0.4074863101358781,0.001999600079984003,427,24,18
+SSI-3,mean,avg_yield_kg_per_ha,Maha,detrended,all,included,included,-0.2064399027775938,0.15216956608678264,522,25,21
+SSI-3,mean,avg_yield_kg_per_ha,Maha,detrended,all,included,excluded,-0.19984515298674696,0.1893621275744851,447,25,18
+SSI-3,mean,avg_yield_kg_per_ha,Maha,detrended,all,excluded,included,-0.20642553726074345,0.14577084583083383,516,25,21
+SSI-3,mean,avg_yield_kg_per_ha,Maha,detrended,all,excluded,excluded,-0.2036070380607798,0.18136372725454908,443,25,18
+SSI-3,mean,avg_yield_kg_per_ha,Yala,detrended,all,included,included,-0.01962950251756803,0.9004199160167966,477,24,20
+SSI-3,mean,avg_yield_kg_per_ha,Yala,detrended,all,included,excluded,-0.04832536706945695,0.7560487902419516,429,24,18
+SSI-3,mean,avg_yield_kg_per_ha,Yala,detrended,all,excluded,included,-0.02092198581561595,0.8932213557288542,475,24,20
+SSI-3,mean,avg_yield_kg_per_ha,Yala,detrended,all,excluded,excluded,-0.050074300663644586,0.7470505898820236,427,24,18
+SSI-3,mean,harvest_ratio,Maha,detrended,all,included,included,0.1536317905286981,0.1239752049590082,522,25,21
+SSI-3,mean,harvest_ratio,Maha,detrended,all,included,excluded,0.21694483146930965,0.05638872225554889,447,25,18
+SSI-3,mean,harvest_ratio,Maha,detrended,all,excluded,included,0.1536317905286981,0.1239752049590082,522,25,21
+SSI-3,mean,harvest_ratio,Maha,detrended,all,excluded,excluded,0.21694483146930965,0.05638872225554889,447,25,18
+SSI-3,mean,harvest_ratio,Yala,detrended,all,included,included,0.2526669525221072,0.001799640071985603,477,24,20
+SSI-3,mean,harvest_ratio,Yala,detrended,all,included,excluded,0.23164638420662878,0.008798240351929614,429,24,18
+SSI-3,mean,harvest_ratio,Yala,detrended,all,excluded,included,0.2526669525221072,0.001799640071985603,477,24,20
+SSI-3,mean,harvest_ratio,Yala,detrended,all,excluded,excluded,0.23164638420662878,0.008798240351929614,429,24,18
+MSDI-3 (published),mean,log_production,Maha,detrended,all,included,included,0.02450702415626504,0.8484303139372126,522,25,21
+MSDI-3 (published),mean,log_production,Maha,detrended,all,included,excluded,0.006030703374943572,0.9604079184163168,447,25,18
+MSDI-3 (published),mean,log_production,Maha,detrended,all,excluded,included,0.032587313634948024,0.7948410317936413,516,25,21
+MSDI-3 (published),mean,log_production,Maha,detrended,all,excluded,excluded,0.019140326483473063,0.882623475304939,443,25,18
+MSDI-3 (published),mean,log_production,Yala,detrended,all,included,included,-0.04833839697374266,0.6856628674265147,477,24,20
+MSDI-3 (published),mean,log_production,Yala,detrended,all,included,excluded,-0.00536126936573238,0.9652069586082783,429,24,18
+MSDI-3 (published),mean,log_production,Yala,detrended,all,excluded,included,-0.044126766051529515,0.7154569086182764,475,24,20
+MSDI-3 (published),mean,log_production,Yala,detrended,all,excluded,excluded,-0.0011234112366412573,0.9912017596480703,427,24,18
+MSDI-3 (published),mean,avg_yield_kg_per_ha,Maha,detrended,all,included,included,-0.012043881419132619,0.9302139572085583,522,25,21
+MSDI-3 (published),mean,avg_yield_kg_per_ha,Maha,detrended,all,included,excluded,-0.029710943283757212,0.8324335132973405,447,25,18
+MSDI-3 (published),mean,avg_yield_kg_per_ha,Maha,detrended,all,excluded,included,-0.014305024541894527,0.9150169966006798,516,25,21
+MSDI-3 (published),mean,avg_yield_kg_per_ha,Maha,detrended,all,excluded,excluded,-0.022221981436815,0.8686262747450509,443,25,18
+MSDI-3 (published),mean,avg_yield_kg_per_ha,Yala,detrended,all,included,included,0.09329524122506369,0.4319136172765447,477,24,20
+MSDI-3 (published),mean,avg_yield_kg_per_ha,Yala,detrended,all,included,excluded,0.13405597643122227,0.3011397720455909,429,24,18
+MSDI-3 (published),mean,avg_yield_kg_per_ha,Yala,detrended,all,excluded,included,0.09602247915678949,0.4189162167566487,475,24,20
+MSDI-3 (published),mean,avg_yield_kg_per_ha,Yala,detrended,all,excluded,excluded,0.13635231446464624,0.29414117176564686,427,24,18
+MSDI-3 (published),mean,harvest_ratio,Maha,detrended,all,included,included,0.05685114291217904,0.5026994601079784,522,25,21
+MSDI-3 (published),mean,harvest_ratio,Maha,detrended,all,included,excluded,0.0835806406973986,0.3847230553889222,447,25,18
+MSDI-3 (published),mean,harvest_ratio,Maha,detrended,all,excluded,included,0.05685114291217904,0.5026994601079784,522,25,21
+MSDI-3 (published),mean,harvest_ratio,Maha,detrended,all,excluded,excluded,0.0835806406973986,0.3847230553889222,447,25,18
+MSDI-3 (published),mean,harvest_ratio,Yala,detrended,all,included,included,0.011998052236275742,0.8840231953609278,477,24,20
+MSDI-3 (published),mean,harvest_ratio,Yala,detrended,all,included,excluded,0.020166239779557282,0.8162367526494702,429,24,18
+MSDI-3 (published),mean,harvest_ratio,Yala,detrended,all,excluded,included,0.011998052236275742,0.8840231953609278,477,24,20
+MSDI-3 (published),mean,harvest_ratio,Yala,detrended,all,excluded,excluded,0.020166239779557282,0.8162367526494702,429,24,18

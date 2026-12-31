@@ -93,7 +93,7 @@ def render_msdi_layer(districts: list[str]):
     extreme, dry = TH.cutoff(T)
     st.markdown(f"For T = {T}, a month is Dry at or below {dry} and Extremely dry at or below {extreme}. These are the "
                 "paper's Table 4 values, the same for every district.")
-    t_district, t_map = st.tabs(["District analysis", "National map"])
+    t_map, t_district = st.tabs(["National map", "District analysis"])      # map first, as on the SPI and SSI pages
     with t_district:
         _tab_district(district, T, sel["years"])
     with t_map:
@@ -130,7 +130,7 @@ def history_chart(district: str, T: int, years):
     ui._shade_runs(fig, ui.dry_runs(s["Date"], s["value"], dry=s["dry"]))
     for y, label in ((dry, "dry"), (extreme, "extremely dry")):
         fig.add_hline(y=y, line_dash="dash", line_color=ui.DRY_LINE, line_width=1.3, annotation_text=f"{label} {y:g}",
-                      annotation_position="bottom right", annotation_font_size=11, annotation_font_color=ui.INK,
+                      annotation_position="bottom right", annotation_font_size=ui.SIZE_S, annotation_font_color=ui.INK,
                       annotation_bgcolor="white")
     # Lines do not stretch the axis by themselves, and the extreme line can sit below every bar
     low, high = min(float(s["value"].min()), extreme), max(float(s["value"].max()), 0.0)
@@ -155,7 +155,7 @@ def comparison_chart(district: str, T: int, years):
     extreme, dry = TH.cutoff(T)
     for y, label in ((dry, "dry"), (extreme, "extremely dry")):
         fig.add_hline(y=y, line_dash="dash", line_color=ui.DRY_LINE, line_width=1.1, row=1, col=1, annotation_text=f"{label} {y:g}",
-                      annotation_position="bottom right", annotation_font_size=10, annotation_font_color=ui.INK,
+                      annotation_position="bottom right", annotation_font_size=ui.SIZE_S, annotation_font_color=ui.INK,
                       annotation_bgcolor="white")
     fig.update_yaxes(range=[min(float(m["value"].min()), extreme) - 0.35, max(float(m["value"].max()), 0.0) + 0.2], row=1, col=1)
     for index in ("SPI", "SSI"):
@@ -169,7 +169,7 @@ def comparison_chart(district: str, T: int, years):
     fig.update_xaxes(title_text="Year", row=2, col=1)
     for a in fig.layout.annotations:
         if a.text.startswith(("MSDI-", "SPI-")):       # the panel titles, in the shared style
-            a.update(x=0.01, xanchor="left", font=dict(size=13, color=ui.MUTED))
+            a.update(x=0.01, xanchor="left", font=dict(size=ui.SIZE_S, color=ui.MUTED))
     return ui.style_fig(fig, 560)
 
 
@@ -206,7 +206,7 @@ def _copula_contour(model):
     fig.add_trace(go.Contour(x=g, y=g, z=C, contours=dict(start=0.1, end=0.9, size=0.1, showlabels=True,
                                                           coloring="lines", labelfont=dict(color=ui.MUTED)),
                              showscale=False, line=dict(width=1.2), hoverinfo="skip",
-                             colorscale=[[0, "#C4561D"], [1, "#2171B5"]]))
+                             colorscale=[[0, ui.CLASS_COLOURS["Severely dry"]], [1, ui.SECONDARY]]))
     fig.add_trace(go.Scatter(x=s["u"], y=s["v"], mode="markers", name="months",
                              marker=dict(color=ui.INK, size=5, opacity=0.45),
                              customdata=np.c_[s["Year"], s["Month"]],
@@ -220,7 +220,7 @@ def _temperature_fit(model):
     x = model.series["temp"]
     grid = np.linspace(x.min() - 0.5, x.max() + 0.5, 240)
     fig = go.Figure()
-    fig.add_trace(go.Histogram(x=x, histnorm="probability density", marker_color="#E9E2D6", nbinsx=35,
+    fig.add_trace(go.Histogram(x=x, histnorm="probability density", marker_color=ui.NEUTRAL, nbinsx=35,
                                marker_line=dict(color="white", width=1), name="data",
                                hovertemplate="%{x:.1f} degC: density %{y:.2f}<extra></extra>"))
     fig.add_trace(go.Scatter(x=grid, y=model.gmm.pdf(grid), mode="lines", name="mixture",

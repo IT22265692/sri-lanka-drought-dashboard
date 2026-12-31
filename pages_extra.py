@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import calendar
 
+import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -36,9 +37,12 @@ import events_panel
 import index_data as D
 import thresholds as TH
 import ui
+import ui_maps
+import ui_theme
 
 INDEX_COLOURS = {k: v["colour"] for k, v in D.INDEX_INFO.items()}
 MAIN_INDICES = ("SPI", "SSI", "MSDI")
+BIG_MAP_ZOOM = 6.85              # the full-width national maps (760 px high): the island fills the height
 
 # Approximate district -> agro-climatic zone (orientation only)
 CLIMATE_ZONE = {
@@ -50,7 +54,8 @@ CLIMATE_ZONE = {
     "Trincomalee": "Dry", "Batticaloa": "Dry", "Ampara": "Dry", "Polonnaruwa": "Dry",
     "Anuradhapura": "Dry", "Puttalam": "Dry",
 }
-ZONE_COLOURS = {"Wet": "#2171B5", "Intermediate": "#9ECAE1", "Dry": "#C4561D"}
+ZONE_COLOURS = {"Wet": ui.CLASS_COLOURS["Very wet"], "Intermediate": ui.CLASS_COLOURS["Moderately wet"],
+                "Dry": ui.CLASS_COLOURS["Severely dry"]}
 
 
 # ============================================================================= data access
@@ -149,45 +154,77 @@ def _ranking_chart(s: pd.DataFrame, label: str, index: str):
     return ui.style_fig(fig, 580, legend=False, x_title=f"{label} ({unit})", y_title="")
 
 
-def map_with_ranking(index: str, s: pd.DataFrame, scale: int, colour: str, when: str, key: str,
-                     height: int = 700):
-    """Big district map of one index and month, with class counts and a ranking beside it."""
+def has_classes(index: str, scale: int) -> bool:
+    """True when this index and window has drought classes (the paper gives the one-month MSDI none)."""
+    return not monthly_classes(index, scale)["class"].isna().all()
+
+
+def animate_switch(index: str, scale: int, key: str, enabled: bool = True) -> bool:
+    """The "Animate over time" switch (off by default) above the national map. Returns True when the map should
+    be the animated one. It is greyed out where there is nothing to animate (climate zones, MSDI-1)."""
+    can = enabled and has_classes(index, scale)
+    on = st.toggle("Animate over time", value=False, key=f"{key}_animate", disabled=not can,
+                   help="Off: the map of the chosen month. On: the same map with Play, Pause and a month slider, "
+                        "starting at the chosen month and coloured by drought class." if can else
+                        "Nothing to animate here: the climate zones do not change, and the one-month MSDI has no "
+                        "drought classes.")
+    return bool(on and can)
+
+
+def map_with_ranking(index: str, s: pd.DataFrame, scale: int, colour: str, year: int, month: int, key: str,
+                     height: int = 760, animate: bool = False):
+    """The one national map of a page: the static map of the chosen month, or (animate) the animated map starting
+    at that month, then the class legend and the basemap credit line once, then the class counts and the ranking
+    of the chosen month side by side."""
     info = D.INDEX_INFO[index]
     label = f"{index}-{scale}"
-    cmap, cside = st.columns([1.55, 1])
-    with cmap:
+    when = ui.month_label(year, month)
+    fig = animated_map_figure(index, scale, year, month, height) if animate else None
+    if fig is not None:
+        ui.show_map(fig, key=f"{key}_map_anim", legend=class_order(index),
+                    caption=f"Press Play to step through the months from {when}, or drag the slider to any month; "
+                            "after the last month it plays once more from the first. Colours are the drought "
+                            "classes of the static map" + (" (the animation always shows classes, not values)."
+                                                           if colour == "value" else "."))
+    else:
         fig = ui.district_map(s, colour_by=colour, height=height, value_label=label, class_order=class_order(index),
-                              title=f"{info['name']}, {when}, {scale}-month window")
+                              title=f"{info['name']}, {when}, {scale}-month window", when=when, zoom=BIG_MAP_ZOOM)
         if colour == "class":
             fig.update_layout(showlegend=False)          # the class legend sits under the map
-        ui.show_map(fig, key=f"{key}_map",
+        ui.show_map(fig, key=f"{key}_map", legend=class_order(index) if colour == "class" else None,
                     caption=("Classes use the paper's Table 4 cut-offs, the same for every district. "
                              if index == "MSDI" else "Brown districts are drier than normal for this time of "
                              "year, blue ones wetter. ") + "Hover a district for its value; scroll to zoom.")
-        if colour == "class":
-            ui.class_legend(class_order(index))
-    with cside:
+    c1, c2 = st.columns(2)
+    with c1:
         ui.show_chart(_class_counts_chart(s, index), key=f"{key}_counts")
+    with c2:
         ui.show_chart(_ranking_chart(s, label, index),
                       "Bar colours are each district's class." if index == "MSDI" else
                       "Bars left of the dotted line (-1) are districts in drought.", key=f"{key}_rank")
 
 
 def national_map_tab(index: str, key: str, note_text: str = "", scale: int | None = None):
-    """GIS map tab of one index for a chosen month, or the climate zones.
+    """GIS map tab of one index for a chosen month, or the climate zones. Top to bottom: the controls (year,
+    month, colour, view), the "Animate over time" switch, the one map, its legend and credit line, the charts of
+    the chosen month and the note.
 
     scale: the time window, from the sidebar unless given (MSDI has its own T).
     """
     scale = scale or ui.selection()["scale"]
+    st.markdown("<div class='side-h'>Month and view of the map</div>", unsafe_allow_html=True)
     year, month, colour = month_controls(key)
     view = st.segmented_control("Show", ["Drought index", "Climate zones"], default="Drought index",
                                 key=f"{key}_view") or "Drought index"
+    animate = animate_switch(index, scale, key, enabled=view == "Drought index")
     if view == "Climate zones":
         z = pd.DataFrame({"District": list(CLIMATE_ZONE), "zone": list(CLIMATE_ZONE.values())})
         fig = ui.district_map(z, class_col="zone", class_order=list(ZONE_COLOURS),
-                              class_colours={**ZONE_COLOURS, "No data": "#D0D0D0"}, height=680,
+                              class_colours={**ZONE_COLOURS, "No data": ui.CLASS_COLOURS["No data"]}, height=760,
+                              zoom=BIG_MAP_ZOOM,
                               discrete_title="Climate zone", title="Agro-climatic zones (simplified)")
-        ui.show_map(fig, key=f"{key}_zones",
+        fig.update_layout(showlegend=False)
+        ui.show_map(fig, key=f"{key}_zones", legend=["Dry", "Intermediate", "Wet"], legend_colours=ZONE_COLOURS,
                     caption="One zone per district, for orientation only: real zone boundaries cut across "
                             "districts. Most drought-prone paddy land is in the Dry Zone.")
         return
@@ -195,9 +232,118 @@ def national_map_tab(index: str, key: str, note_text: str = "", scale: int | Non
     if s is None or s.empty:
         st.warning(f"No {index} values for this month.")
         return
-    map_with_ranking(index, s, scale, colour, ui.month_label(year, month), key)
+    map_with_ranking(index, s, scale, colour, year, month, key, animate=animate)
     if note_text:
         ui.note(note_text)
+
+
+# ============================================================================= animated national map
+
+@st.cache_data(show_spinner=False)
+def _monthly_classes(index: str, scale: int, version: float) -> pd.DataFrame:
+    """Every month of one index and window for every district: Date, District, value and class, from the same
+    classified table the static national map reads (table()). Months without a value are left out, as on the map."""
+    t = table(index, scale)
+    t = t.dropna(subset=["value"])[["Date", "District", "value", "class"]].copy()
+    return t.sort_values(["Date", "District"]).reset_index(drop=True)
+
+
+def monthly_classes(index: str, scale: int) -> pd.DataFrame:
+    """The cached month-by-month classes for this version of the inputs."""
+    return _monthly_classes(index, scale, D.sources_mtime())
+
+
+def animated_map_figure(index: str, scale: int, year: int | None = None, month: int | None = None,
+                        height: int = 760) -> go.Figure | None:
+    """The animated national map (see _animated_map_figure), cached per index, window and input version.
+    With a year and month it starts there (start_at); without, at the first month of the data."""
+    fig = _animated_map_figure(index, scale, height, D.sources_mtime())   # st.cache_data hands out a fresh copy
+    if fig is None or year is None or month is None:
+        return fig
+    return start_at(fig, f"{year:04d}-{month:02d}")
+
+
+def start_at(fig: go.Figure, name: str) -> go.Figure:
+    """Make the animated map open at the frame of this month ("YYYY-MM"; the first later month if it has no frame):
+    the map shows that month's classes, the slider stands on it, and Play runs from there to the last month and
+    then once more from the first. Play resumes after a paused or dragged-to month (Plotly's fromcurrent)."""
+    names = [f.name for f in fig.frames]
+    i = next((k for k, n in enumerate(names) if n >= name), len(names) - 1)
+    fig.data[0].z = fig.frames[i].data[0].z
+    fig.data[0].customdata = fig.frames[i].data[0].customdata
+    fig.layout.sliders[0].active = i
+    play = fig.layout.updatemenus[0].buttons[0]
+    # Plotly plays a frame list in order; before any frame was shown it would start at the list's first entry, so
+    # the list starts at this month. The full list after it lets Play resume from a month earlier than this one.
+    play.args = [names[i:] + names, play.args[1]]
+    return fig
+
+
+@st.cache_data(show_spinner="Preparing the month-by-month map...")
+def _animated_map_figure(index: str, scale: int, height: int, version: float) -> go.Figure | None:
+    """National map with a month slider and Play / Pause: the districts take the class colour of each month in
+    turn, from the first month of the data to the last (start_at moves the start). None if this index and window
+    has no classes.
+
+    One map trace holds the district shapes; each frame only carries the 25 class codes and hover values, so
+    about 500 frames stay light. The class of a district and month is exactly the static map's (same table)."""
+    t = monthly_classes(index, scale)
+    if t["class"].isna().all():
+        return None
+    gj, lab = ui.district_geojson()
+    names = list(lab["District"])
+    order = class_order(index) + ["No data"]
+    code = {c: i for i, c in enumerate(order)}
+    n = len(order)
+    scale_c = []                                       # one flat colour band per class code
+    for i, c in enumerate(order):
+        scale_c += [[i / n, ui.CLASS_COLOURS[c]], [(i + 1) / n, ui.CLASS_COLOURS[c]]]
+    hover = (f"<b>%{{location}}</b><br>{index}-{scale}: %{{customdata[0]:.2f}}<br>Class: %{{customdata[1]}}"
+             "<br>Month: %{customdata[2]}<extra></extra>")
+
+    def month_arrays(g: pd.DataFrame):
+        """Class codes and hover data of one month, in the order of the district shapes."""
+        g = g.set_index("District").reindex(names)
+        cls = g["class"].fillna("No data")
+        when = g["Date"].dropna().iloc[0].strftime("%b %Y")
+        return ([code[c] for c in cls],
+                np.column_stack([g["value"].to_numpy(float), cls.to_numpy(str), np.full(len(names), when)]))
+
+    months = list(t.groupby("Date", sort=True))
+    frames, steps = [], []
+    for date, g in months:
+        z, cd = month_arrays(g)
+        name = date.strftime("%Y-%m")
+        frames.append(go.Frame(name=name, data=[go.Choroplethmap(z=z, customdata=cd)], traces=[0]))
+        steps.append(dict(method="animate", label=date.strftime("%b %Y"),
+                          args=[[name], dict(mode="immediate", frame=dict(duration=0, redraw=True),
+                                             transition=dict(duration=0))]))
+    z0, cd0 = month_arrays(months[0][1])
+    fig = go.Figure(
+        data=[go.Choroplethmap(geojson=gj, locations=names, z=z0, customdata=cd0, colorscale=scale_c,
+                               zmin=-0.5, zmax=n - 0.5, showscale=False, hovertemplate=hover,
+                               marker=dict(line=dict(width=0.8, color="white"))),
+              go.Scattermap(lat=lab["lat"], lon=lab["lon"], mode="text", text=lab["District"],
+                            textfont=dict(size=ui.SIZE_S, color=ui.INK), hoverinfo="skip", showlegend=False)],
+        frames=frames)
+    play = dict(frame=dict(duration=350, redraw=True), fromcurrent=True, transition=dict(duration=0))
+    pause = dict(frame=dict(duration=0, redraw=False), mode="immediate", transition=dict(duration=0))
+    fig.update_layout(
+        height=height, margin=dict(l=0, r=0, t=38, b=0), paper_bgcolor=ui.CARD, font=dict(family=ui.FONT, color=ui.INK),
+        title=dict(text=f"{D.INDEX_INFO[index]['name']}, month by month, {scale}-month window", x=0.01,
+                   font=dict(size=ui.SIZE_M, color=ui.INK)),
+        map=dict(center=ui.SRI_LANKA_CENTER, zoom=BIG_MAP_ZOOM), showlegend=False,
+        updatemenus=[dict(type="buttons", direction="left", x=0.01, y=0.02, xanchor="left", yanchor="bottom",
+                          showactive=False, bgcolor=ui.CARD, bordercolor=ui.BORDER, font=dict(size=ui.SIZE_S),
+                          buttons=[dict(label="Play", method="animate", args=[None, play]),
+                                   dict(label="Pause", method="animate", args=[[None], pause])])],
+        sliders=[dict(active=0, steps=steps, x=0.16, len=0.56, y=0.02, yanchor="bottom", pad=dict(t=0, b=0),
+                      bgcolor=ui.BORDER, bordercolor=ui.BORDER, activebgcolor=ui.PRIMARY,
+                      ticklen=0, minorticklen=0, tickcolor="rgba(0,0,0,0)",     # no tick per month (about 500)
+                      font=dict(size=ui.SIZE_S, color="rgba(0,0,0,0)"),          # 500 step labels hidden
+                      currentvalue=dict(prefix="Month: ", font=dict(size=ui.SIZE_M, color=ui.INK)),
+                      transition=dict(duration=0))])
+    return fig
 
 
 # ============================================================================= overview
@@ -209,31 +355,36 @@ def _headline_cards(snaps: dict[str, pd.DataFrame]) -> pd.Series:
         worst = s.loc[s["value"].idxmin()]
         n = int(s["dry"].sum())
         rule = "by Table 4" if i == "MSDI" else "≤ -1"
-        cards.append({"label": D.INDEX_INFO[i]["name"], "accent": INDEX_COLOURS[i],
-                      "value": f"{n} <span style='font-size:16px;color:{ui.MUTED}'>of {len(s)} districts</span>",
-                      "sub": f"in drought ({rule}). Lowest: <b>{worst['District']}</b> ({worst['value']:+.2f})"})
+        cards.append({"label": D.INDEX_INFO[i]["name"], "sentence": n == 0,
+                      "value": "No district is in drought this month" if n == 0 else f"{n} of {len(s)} districts",
+                      "sub": ("" if n == 0 else f"in drought ({rule}). ")
+                             + f"Lowest: <b>{worst['District']}</b> ({worst['value']:+.2f})"})
     flags = pd.concat([s[["District", "dry"]] for s in snaps.values()])
     votes = flags.groupby("District")["dry"].sum()
     multi = votes[votes >= 2].sort_values(ascending=False)
-    cards.append({"label": "Flagged by 2+ indices", "accent": ui.DRY_LINE,
-                  "value": f"{len(multi)} <span style='font-size:16px;color:{ui.MUTED}'>districts</span>",
+    cards.append({"label": "Flagged by 2+ indices", "sentence": not len(multi),
+                  "value": f"{len(multi)} districts" if len(multi) else "No district is flagged by two or more indices",
                   "sub": ", ".join(multi.index[:4]) + ("..." if len(multi) > 4 else "") if len(multi)
-                  else "no district has a drought signal from two indices"})
+                  else "No district has a drought signal from two indices."})
     ui.kpi_cards(cards)
     st.write("")
     return votes
 
 
-def _small_maps(snaps: dict, scale: int, colour: str):
+def _small_maps(snaps: dict, scale: int, colour: str, when: str | None = None):
     """The three indices side by side for the same month."""
     labels = st.toggle("District names on maps", value=False, key="ov_labels")
     cols = st.columns(len(snaps))
     for col, (i, s) in zip(cols, snaps.items()):
         with col:
             fig = ui.district_map(s, colour_by=colour, height=500, labels=labels, zoom=5.95, class_order=class_order(i),
-                                  title=D.INDEX_INFO[i]["name"], value_label=f"{i}-{scale}")
+                                  title=D.INDEX_INFO[i]["name"], value_label=f"{i}-{scale}", when=when)
             fig.update_layout(showlegend=False)
-            ui.show_map(fig, key=f"ov_map_{i}", caption=D.INDEX_INFO[i]["what"])
+            ui.show_map(fig, key=f"ov_map_{i}", caption=D.INDEX_INFO[i]["what"], credit=False)   # once per page
+    if colour == "class":                               # one small legend under the row, dry to wet
+        ui.class_legend()
+        if "MSDI" in snaps:
+            ui.class_legend(ui.MSDI_CLASS_ORDER)
 
 
 def _agreement(snaps: dict, votes: pd.Series):
@@ -243,9 +394,15 @@ def _agreement(snaps: dict, votes: pd.Series):
     tab = pd.DataFrame({i: s.set_index("District")["value"] for i, s in snaps.items()}).round(2)
     tab["indices in drought"] = votes
     st.dataframe(tab.sort_values(list(snaps)[0]).style.background_gradient(
-        cmap="BrBG", vmin=-2.5, vmax=2.5, subset=list(snaps))
+        cmap=_diverging_cmap(), vmin=-2.5, vmax=2.5, subset=list(snaps))
         .format("{:+.2f}", subset=list(snaps)).format("{:.0f}", subset=["indices in drought"]),
         use_container_width=True, height=470)
+
+
+def _diverging_cmap():
+    """The site's dry-to-wet class scale (ui.DIVERGING) as a matplotlib colour map, for coloured table cells."""
+    from matplotlib.colors import LinearSegmentedColormap
+    return LinearSegmentedColormap.from_list("drought", [(pos, c) for pos, c in ui.DIVERGING])
 
 
 def _national_history(snaps: dict, scale: int, years: tuple[int, int]):
@@ -286,12 +443,15 @@ def _animation(scale: int, year: int):
 
 
 def page_overview():
-    """Overview: headline status first, then the map, then national details."""
+    """Overview: the controls and the one national map with its charts first, then the headline cards, the
+    district status, and national details."""
     sel = ui.selection()
     scale = sel["scale"]
     ui.page_header("Sri Lanka drought overview",
                    "Rainfall, soil moisture and combined rainfall + heat drought for all 25 districts, "
-                   "1984-2025, from NASA POWER data.")
+                   "1984-2025, from NASA POWER data.",
+                   note="Monthly values from satellite data, with a 12-month outlook on the Forecast page.")
+    st.markdown("<div class='side-h'>Month and colour of the maps</div>", unsafe_allow_html=True)
     year, month, colour = month_controls("ov")
     when = ui.month_label(year, month)
     snaps = {i: snapshot(i, scale, year, month) for i in MAIN_INDICES}
@@ -299,31 +459,94 @@ def page_overview():
     if not snaps:
         st.warning("No index values for this month.")
         return
+    idx = sel["index"] if sel["index"] in snaps else list(snaps)[0]
+    animate = animate_switch(idx, scale, "ov_main")
 
     if scale == 1:
         st.caption("The paper gives the one-month MSDI no classes, so at this window it shows values only.")
 
-    # 1. Headline numbers, then the map of every district and the panel of the one picked on it
+    # 1. The one national map: the index chosen in the sidebar, static or animated
+    st.subheader(f"Map: {D.INDEX_INFO[idx]['name']} (change the index in the sidebar)")
+    map_with_ranking(idx, snaps[idx], scale, colour, year, month, "ov_main", animate=animate)
+    _glance(sel["index"], scale)
+
+    # 2. Headline numbers, then the map of every district's status and the panel of the one picked on it
     votes = _headline_cards(snaps)
     st.subheader(f"Drought status by district, {when}, {scale}-month window")
     _district_status(snaps, votes, scale, year, month)
-
-    # 2. The map of the index chosen in the sidebar
-    idx = sel["index"] if sel["index"] in snaps else list(snaps)[0]
-    st.subheader(f"Map: {D.INDEX_INFO[idx]['name']} (change the index in the sidebar)")
-    map_with_ranking(idx, snaps[idx], scale, colour, when, "ov_main", height=640)
 
     # 3. Details
     st.divider()
     st.subheader("Details")
     with st.expander("The three indices side by side", expanded=True):
-        _small_maps(snaps, scale, colour)
+        _small_maps(snaps, scale, colour, when)
     with st.expander("All districts in one table"):
         _agreement(snaps, votes)
     with st.expander("How much of Sri Lanka was in drought, and when?", expanded=True):
         _national_history(snaps, scale, sel["years"])
-    with st.expander("Play a year month by month (animated map)"):
-        _animation(scale, year)
+    # The former "Play a year month by month" expander (_animation) is no longer drawn: the "Animate over time"
+    # switch above the national map replaces it.
+
+
+# ============================================================================= at a glance (Overview, redesign)
+
+# Plain words for the Forecast page's tile colours (forecast_v2_intervals_page.tile_status)
+SHARPER_WORDS = {"green": "range sharper than climatology", "amber": "range only slightly sharper than climatology",
+                 "red": "range not clearly sharper than climatology"}
+
+
+def _forecast_outlook(index: str, scale: int) -> dict:
+    """The forecast card, from the saved live direct forecast (the file the Forecast page reads): for the first
+    forecast month, the number of districts whose chance of a dry month is above 50% (the saved "probability dry"
+    column, as before), and in words the Forecast page's tile for lead 1 (interval skill of the 90% range).
+    Uses the forecast of the same index and window when it exists, otherwise SPI-3."""
+    import forecast_v2_intervals_page as FV
+    t = FV.tables()
+    live = t.get("live")
+    if live is None or live.empty:
+        return {"label": "Forecast outlook", "value": "not available", "sub": "No saved forecast file."}
+    key = f"{index}{scale}" if f"{index}{scale}" in set(live["index"]) else "SPI3"
+    first = live[(live["index"] == key) & (live["lead"] == 1)]
+    n_dry = int((first["probability dry"] > 0.5).sum())
+    month = pd.Period(first["month"].iloc[0], freq="M")
+    status = FV.tile_status(t, key)
+    st_key = "na" if status is None else status.loc[status["lead"] == 1, "status"].iloc[0]
+    words = SHARPER_WORDS.get(st_key, "range check not available")
+    return {"label": f"Forecast, {month.strftime('%B %Y')}", "sentence": n_dry == 0,
+            "value": "No district is likely dry" if n_dry == 0 else f"{n_dry} of {first['district'].nunique()} districts",
+            "sub": ("" if n_dry == 0 else "likely dry, ") + f"{FV.INDEX_NAMES[key]}, chance above 50%; {words} "
+                                                            "at 1 month ahead"}
+
+
+def _glance(index: str, scale: int):
+    """Four cards for the latest month of data: the month, districts in drought, the driest district and the
+    forecast outlook. Only values the app already computes are shown."""
+    last = latest_date(index, scale)
+    s = snapshot(index, scale, last.year, last.month)
+    when = ui.month_label(last.year, last.month)
+    label = f"{index}-{scale}"
+    cards = [{"label": "Latest month of data", "value": when,
+              "sub": f"{D.INDEX_INFO[index]['name']}, {scale}-month window (change both in the sidebar)"}]
+    if s is None or s.empty:
+        cards += [{"label": "Districts in drought", "value": "not available", "sub": ""},
+                  {"label": "Driest district", "value": "not available", "sub": ""}]
+    else:
+        dry = s["dry"].fillna(False).astype(bool) if "dry" in s else s["value"] <= common.DRY_THRESHOLD
+        rule = "below the Table 4 dry cut-off" if index == "MSDI" else "index -1 or lower"
+        n = int(dry.sum())
+        no_classes = index == "MSDI" and s["class"].isna().all()
+        cards.append({"label": "Districts in drought", "sentence": no_classes or n == 0,
+                      "value": ("no classes" if no_classes else
+                                "No district is in drought this month" if n == 0 else f"{n} of {len(s)}"),
+                      "sub": ("The paper gives the 1-month MSDI no classes." if no_classes else
+                              f"{label}, {rule}")})
+        w = s.loc[s["value"].idxmin()]
+        cls = w["class"] if isinstance(w.get("class"), str) else "No data"
+        cards.append({"label": "Driest district", "value": w["District"],
+                      "sub": f"{label} {w['value']:+.2f}, {cls}"})
+    cards.append(_forecast_outlook(index, scale))
+    ui_theme.glance_cards(cards)
+    st.write("")
 
 
 # ============================================================================= district status (Overview)
@@ -333,8 +556,10 @@ CLASS_WORDS = {"Extremely dry": "far below normal", "Severely dry": "well below 
                "Near normal": "close to normal", "Moderately wet": "above normal", "Very wet": "well above normal",
                "Extremely wet": "far above normal"}
 VOTE_NAMES = {0: "No index in drought", 1: "One index", 2: "Two indices", 3: "All three indices"}
-VOTE_COLOURS = {"No index in drought": "#EDE8DF", "One index": "#F4A259", "Two indices": "#C4561D",
-                "All three indices": "#7A2E0B", "No data": "#D0D0D0"}
+VOTE_COLOURS = {"No index in drought": ui.CLASS_COLOURS["Near normal"], "One index": ui.CLASS_COLOURS["Moderately dry"],
+                "Two indices": ui.CLASS_COLOURS["Severely dry"], "All three indices": ui.CLASS_COLOURS["Extremely dry"],
+                "No data": ui.CLASS_COLOURS["No data"]}
+NO_CLASS = ui.CLASS_COLOURS["No data"]      # grey for a value without a class
 INDEX_NAMES = {"SPI": "Rainfall", "SSI": "Soil moisture", "MSDI": "Rainfall + temperature"}
 
 
@@ -344,10 +569,10 @@ def _status_map(votes: pd.Series, picked: str):
     v["status"] = v["n"].astype(int).map(VOTE_NAMES)
     fig = ui.district_map(v, class_col="status", class_order=list(VOTE_NAMES.values()), class_colours=VOTE_COLOURS,
                           height=600, labels=True, zoom=6.25, discrete_title="Indices in drought")
+    fig.update_layout(showlegend=False)              # the legend sits under the map (_district_status)
     gj, _ = ui.district_geojson()
     fig.add_trace(go.Choroplethmap(geojson=gj, locations=[picked], z=[1], colorscale=[[0, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0)"]],
                                    showscale=False, marker_line_width=3.5, marker_line_color=ui.INK, hoverinfo="skip"))
-    fig.update_layout(legend=dict(orientation="h", yanchor="bottom", y=0.01, x=0.01))
     # A click selects a district; keep the others at full colour, the outline marks the picked one
     fig.update_traces(unselected=dict(marker=dict(opacity=1)), selector=dict(type="choroplethmap"))
     return fig
@@ -398,7 +623,7 @@ def _scale_segments(index: str, scale: int) -> tuple[float, float, list]:
         return -3.0, 3.0, [(a, b, ui.CLASS_COLOURS[c]) for a, b, c in cuts]
     cut = TH.cutoff(scale)
     if cut is None:
-        return -4.0, 1.0, [(-4.0, 1.0, "#D9D2C5")]
+        return -4.0, 1.0, [(-4.0, 1.0, NO_CLASS)]
     extreme, dry = cut
     low = extreme - 0.8
     return low, 1.0, [(low, extreme, ui.CLASS_COLOURS["Extremely dry"]), (extreme, dry, ui.CLASS_COLOURS["Dry"]),
@@ -424,7 +649,7 @@ def _recent_cells(index: str, scale: int, district: str, year: int, month: int) 
     cells = []
     for _, r in t.iterrows():
         cls = r.get("class")
-        colour = ui.CLASS_COLOURS.get(cls, "#D9D2C5") if isinstance(cls, str) else "#D9D2C5"
+        colour = ui.CLASS_COLOURS.get(cls, NO_CLASS) if isinstance(cls, str) else NO_CLASS
         label = f"{r['Date']:%b %Y}: {r['value']:+.2f}" + (f", {cls}" if isinstance(cls, str) else "")
         cells.append(f"<span title='{label}' style='background:{colour}'></span>")
     first = t["Date"].iloc[0] if len(t) else None
@@ -445,7 +670,7 @@ def _district_panel(snaps: dict, votes: pd.Series, district: str, scale: int, ye
             continue
         value, cls = float(r["value"].iloc[0]), r["class"].iloc[0]
         pill = cls if isinstance(cls, str) else "No class"
-        colour = ui.CLASS_COLOURS.get(pill, "#D9D2C5")
+        colour = ui.CLASS_COLOURS.get(pill, NO_CLASS)
         rows.append(
             f"<div class='dp-row' style='--accent:{INDEX_COLOURS[i]}'>"
             f"<div class='dp-top'><span class='dp-lab'>{INDEX_NAMES[i]} <small>{i}-{scale}</small></span>"
@@ -466,8 +691,10 @@ def _district_status(snaps: dict, votes: pd.Series, scale: int, year: int, month
     picked = _picked_district(ui.selection()["district"])
     c1, c2 = st.columns([1.15, 1])
     with c1:
-        st.plotly_chart(_status_map(votes, picked), use_container_width=True, key="ov_status", on_select="rerun",
-                        selection_mode="points", config={"scrollZoom": True, "displaylogo": False})
+        st.plotly_chart(ui_maps.apply_basemap(_status_map(votes, picked)), use_container_width=True, key="ov_status",
+                        on_select="rerun", selection_mode="points", theme=None,
+                        config={"scrollZoom": True, "displaylogo": False})
+        ui.class_legend([c for c in VOTE_NAMES.values()], VOTE_COLOURS)   # credit line: once, under the national map
         st.caption("Click a district to see its values. The sidebar district is shown first.")
     with c2:
         _district_panel(snaps, votes, picked, scale, year, month)
@@ -559,11 +786,11 @@ def _compare_maps(comp: pd.DataFrame):
     gj, _ = ui.district_geojson()
     m1, m2, m3 = st.columns(3)
     for col, metric, title, rng, scale_c, cap in [
-            (m1, "pearson SPI-SSI", "Correlation, SPI vs SSI", (0.4, 1.0), "Blues",
+            (m1, "pearson SPI-SSI", "Correlation, SPI vs SSI", (0.4, 1.0), [[0, ui.BG], [1, ui.SECONDARY]],
              "Darker = soil moisture follows rainfall more closely."),
-            (m2, "best lag SPI-SSI (months)", "Months for soil to respond to rain", (0, 3), "YlOrBr",
+            (m2, "best lag SPI-SSI (months)", "Months for soil to respond to rain", (0, 3), ui.SEQUENTIAL,
              "The shift (0-3 months) at which SSI matches SPI best."),
-            (m3, "pearson SPI-MSDI", "Correlation, SPI vs MSDI", (0.4, 1.0), "Purples",
+            (m3, "pearson SPI-MSDI", "Correlation, SPI vs MSDI", (0.4, 1.0), [[0, ui.BG], [1, ui.WARNING]],
              "Lighter = heat adds more information beyond rainfall.")]:
         if metric not in comp:
             continue
@@ -572,7 +799,7 @@ def _compare_maps(comp: pd.DataFrame):
                                     color_continuous_scale=scale_c, range_color=rng,
                                     map_style="carto-positron", center=ui.SRI_LANKA_CENTER, zoom=5.9,
                                     opacity=0.9, hover_name="district")
-            fig.update_layout(title=dict(text=title, x=0.01, font=dict(size=14, color=ui.INK)),
+            fig.update_layout(title=dict(text=title, x=0.01, font=dict(size=ui.SIZE_M, color=ui.INK)),
                               height=460, margin=dict(l=0, r=0, t=36, b=0),
                               coloraxis_colorbar=dict(thickness=10, len=0.6, title=None))
             ui.show_map(fig, key=f"cmp_{metric}", caption=cap)
@@ -581,8 +808,9 @@ def _compare_maps(comp: pd.DataFrame):
 def _agreement_bars(row: pd.Series, pairs):
     """Stacked bars per pair: months dry in both, only the first, only the second."""
     fig = go.Figure()
-    for part, colr, name in [("both", "#7A2E0B", "both dry"), ("only a", "#F4A259", "only the first"),
-                             ("only b", "#9ECAE1", "only the second")]:
+    for part, colr, name in [("both", ui.CLASS_COLOURS["Extremely dry"], "both dry"),
+                             ("only a", ui.CLASS_COLOURS["Moderately dry"], "only the first"),
+                             ("only b", ui.CLASS_COLOURS["Moderately wet"], "only the second")]:
         ys = [row[f"dry both {a}-{b}"] if part == "both" else
               row[f"dry only {a} in {a}-{b}"] if part == "only a" else row[f"dry only {b} in {a}-{b}"] for a, b in pairs]
         fig.add_trace(go.Bar(x=[f"{a} vs {b}" for a, b in pairs], y=ys, marker_color=colr, name=name,
